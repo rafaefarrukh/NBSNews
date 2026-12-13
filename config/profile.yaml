@@ -80,7 +80,10 @@ briefs:
       politics:
         label: Politics
         min_independent: 2        # at least two unrelated outlets, or a primary source
-        exclude: ["opinion:", "op-ed", "editorial"]
+        # US local races flooded the section on 2026-12-13 (parish sheriffs, city councils, mayors)
+        exclude: ["opinion:", "op-ed", "editorial", "city council", "council race", "council races", "council seat",
+                  parish, sheriff, mayor, mayoral, "school board", "county commission", "state Senate seat",
+                  "state House seat", "/\\b(district|county) attorney\\b/", "/\\bstate (senate|house) (race|runoff|seat)\\b/"]
         include_any: [government, minister, president, election, parliament, ceasefire, war, sanctions,
                       summit, court, military, treaty, protest, IMF, "National Assembly", Senate, Punjab]
         inputs:
@@ -92,7 +95,7 @@ briefs:
           - google_news:
               editions: [US]
               queries:
-                - 'ceasefire OR sanctions OR election results OR summit'
+                - 'ceasefire OR sanctions OR "election results" OR summit -county -parish -"city council" -mayor -sheriff'
           - gdelt:
               queries:
                 - '(government OR minister OR parliament) sourcecountry:PK'
@@ -161,7 +164,8 @@ briefs:
                       "post-quantum", advisory, compromised, stolen]
         # individual-victim crime reports ("man loses Rs 11 lakh") are local news, not threat intelligence
         exclude: ["/\\b(man|woman|resident|elderly|pensioner|\\d+-year-old)\\b.{0,60}\\b(loses|lost|duped|cheated|defrauded)\\b/",
-                  "/\\b(loses|lost|duped of)\\s+(Rs\\.?|₹|INR)\\s?\\d/", "/\\bagainst (an? )?\\d+-year-old\\b/"]
+                  "/\\b(loses|lost|duped of)\\s+(Rs\\.?|₹|INR)\\s?\\d/", "/\\bagainst (an? )?\\d+-year-old\\b/",
+                  "/^\\d+ (times|things|ways|people|photos|memes)\\b/"]
         inputs:
           - rss: [bleepingcomputer, therecord, krebs, thehackernews, securityweek, cisa_advisories]
           - google_news:
