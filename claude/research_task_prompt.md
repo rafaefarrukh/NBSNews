@@ -19,7 +19,7 @@ Load tools with ToolSearch query "select:mcp__claude-artifacts__db_get,mcp__clau
 {"kind":"research","date":"YYYY-MM-DD","generated_at":"<ISO now with offset>","collector_generated_at":"<from the file>",
  "top":{"title":"<top pick>","summary":"...","url":"https://..."},
  "items":[{"id":"<cluster id>","section":"sciml|contagion|symreg|gem|tools","title":"...","summary":"...","url":"https://...","source":"<e.g. 'arXiv · Chen et al.' or 'GitHub · owner/repo'>","published":"YYYY-MM-DD","badges":[]}]}
-badges may contain "thesis" and "unverified".
+badges may contain "thesis" and "unverified". If db_write returns an error, fix the cause (stale ifVersion: db_get again and use its version; too large: shorten summaries or drop sources; malformed field: fix it) and retry, up to 3 attempts. After a successful write, db_get the path to confirm it saved before notifying.
 
 TIDY OLD BRIEFS (after saving)
 db_list on collection "briefs" (page with cursor). Delete with db_write op "delete" (each document's version as ifVersion) every document whose date is more than 90 days old if kind is "security" or "news", or more than 365 days old if kind is "research". At most 50 ops per call, 2 seconds between calls. Delete nothing else.
