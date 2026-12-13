@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Google News</title><link>https://example.org/</link><description>test</description>
+<item>
+<title>SBP cuts policy rate by 100bps to 9pc - Dawn</title><link>https://news.google.com/rss/articles/CBMiDAWN001?oc=5</link><pubDate>Sat, 12 Dec 2026 05:16:00 GMT</pubDate>
+<description><![CDATA[<a href="https://news.google.com/rss/articles/CBMiDAWN001?oc=5" target="_blank">SBP cuts policy rate by 100bps to 9pc</a>&nbsp;&nbsp;<font color="#6f6f6f">Dawn</font>]]></description>
+<source url="https://www.dawn.com">Dawn</source>
+<guid isPermaLink="false">CBMiDAWN001</guid>
+</item>
+<item>
+<title>Pakistan central bank cuts rate to 9% as inflation eases - Reuters</title><link>https://news.google.com/rss/articles/CBMiREUT001?oc=5</link><pubDate>Sat, 12 Dec 2026 05:30:00 GMT</pubDate>
+<description><![CDATA[<ol><li><a href="https://news.google.com/rss/articles/CBMiREUT001?oc=5">Pakistan central bank cuts rate to 9% as inflation eases</a>&nbsp;&nbsp;<font color="#6f6f6f">Reuters</font></li><li><a href="https://news.google.com/rss/articles/CBMiBREC009?oc=5">SBP lowers interest rate to 9 percent</a>&nbsp;&nbsp;<font color="#6f6f6f">Business Recorder</font></li></ol>]]></description>
+<source url="https://www.reuters.com">Reuters</source>
+<guid isPermaLink="false">CBMiREUT001</guid>
+</item>
+<item>
+<title>Pakistan cuts key rate by 100 bps, says inflation outlook improved - Profit by Pakistan Today</title><link>https://news.google.com/rss/articles/CBMiPROF001?oc=5</link><pubDate>Sat, 12 Dec 2026 06:10:00 GMT</pubDate>
+<source url="https://profit.pakistantoday.com.pk">Profit by Pakistan Today</source>
+<guid isPermaLink="false">CBMiPROF001</guid>
+</item>
+<item>
+<title>SBP cuts rate to 9pc in surprise move - Geo News</title><link>https://news.google.com/rss/articles/CBMiGEO0001?oc=5</link><pubDate>Sat, 12 Dec 2026 05:50:00 GMT</pubDate>
+<source url="https://www.geo.tv">Geo News</source>
+<guid isPermaLink="false">CBMiGEO0001</guid>
+</item>
+</channel></rss>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Business Recorder</title><link>https://example.org/</link><description>test</description>
+<item>
+<title>SBP reduces key rate by 100bps</title><link>https://www.brecorder.com/news/40400001/sbp-reduces-key-rate-by-100bps</link><pubDate>Sat, 12 Dec 2026 10:20:00 +0500</pubDate>
+<description><![CDATA[The State Bank of Pakistan reduced the policy rate by 100bps to 9pc on Friday.]]></description>
+</item>
+<item>
+<title>Pakistan cricket team arrives for tour</title><link>https://www.brecorder.com/news/40400002/cricket</link><pubDate>Sat, 12 Dec 2026 11:00:00 +0500</pubDate>
+<description><![CDATA[The national cricket team arrived for the series.]]></description>
+</item>
+<item>
+<title>Textile exports rise 5pc in November</title><link>https://www.brecorder.com/news/40400003/textile-exports</link><pubDate>Sat, 12 Dec 2026 12:00:00 +0500</pubDate>
+<description><![CDATA[Textile exports rose 5 percent year on year in November.]]></description>
+</item>
+</channel></rss>

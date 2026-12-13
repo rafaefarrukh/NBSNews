@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>OpenAI News</title><link>https://example.org/</link><description>test</description>
+<item>
+<title>Introducing Orion-Lite, a smaller reasoning model</title><link>https://openai.com/index/introducing-orion-lite/</link><pubDate>Sat, 12 Dec 2026 06:00:00 GMT</pubDate>
+<description><![CDATA[Orion-Lite is a smaller reasoning model from OpenAI that is cheaper and faster for developers.]]></description>
+</item>
+</channel></rss>

@@ -1,0 +1,61 @@
+# Source policy. Claude edits this file when you ask ("block X", "trust Y"); every change is a
+# git commit, so `git log -p config/sources.yaml` shows who changed what and why.
+#
+# Base quality scores come from data/domain_pc1.csv (Lin et al. 2023, PNAS Nexus; 0..1).
+# Entries here override them.
+
+# Never used. Matches the domain and its subdomains.
+block:
+  # - {domain: example-content-farm.com, reason: "AI-spun rewrites", added: 2026-12-13}
+  []
+
+# Trusted: always pass the quality floor; quality is at least the value given.
+# Mostly outlets the rating set does not cover.
+allow:
+  - {domain: tribune.com.pk, quality: 0.75, reason: "Major Pakistani daily; not in rating set", added: 2026-12-13}
+  - {domain: brecorder.com, quality: 0.75, reason: "Pakistan business paper of record; not in rating set", added: 2026-12-13}
+  - {domain: theblock.co, quality: 0.75, reason: "Crypto trade press; not in rating set", added: 2026-12-13}
+  - {domain: therecord.media, quality: 0.8, reason: "Recorded Future News; not in rating set", added: 2026-12-13}
+  - {domain: securityweek.com, quality: 0.8, reason: "Security trade press; not in rating set", added: 2026-12-13}
+  - {domain: thehackernews.com, quality: 0.7, reason: "Security news; not in rating set", added: 2026-12-13}
+  - {domain: krebsonsecurity.com, quality: 0.85, reason: "Investigative security journalism", added: 2026-12-13}
+
+# Explicit scores (override the rating set).
+quality:
+  bbc.co.uk: 0.88   # rating set gives bbc.com 0.88 and bbc.co.uk 0.72; same newsroom
+  science.org: 0.95 # imputed low in the rating set; journal publisher
+  reuters.com: 1.0
+  apnews.com: 1.0
+
+# Primary / official sources: flagged, small ranking bonus, never dropped for quality.
+primary:
+  - openai.com
+  - anthropic.com
+  - deepmind.google
+  - blog.google
+  - huggingface.co
+  - ai.meta.com
+  - mistral.ai
+  - x.ai
+  - sbp.org.pk
+  - pbs.gov.pk
+  - finance.gov.pk
+  - psx.com.pk
+  - ogra.org.pk
+  - imf.org
+  - cisa.gov
+  - nist.gov
+  - archlinux.org
+  - sec.gov
+  - europa.eu
+  - whitehouse.gov
+  - gov.uk
+  - nature.com
+  - arxiv.org
+
+# Sites that share a newsroom count as one independent source (same owner alone is not enough).
+same_owner:
+  - [bbc.co.uk, bbc.com]
+  - [dawn.com, dawnnews.tv]
+  - [thenews.com.pk, geo.tv]
+  - [tribune.com.pk, express.pk]

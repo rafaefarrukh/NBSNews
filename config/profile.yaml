@@ -1,0 +1,207 @@
+# What to collect. Written from plain-language interests by Claude (see claude/setup_prompt.md)
+# and edited by hand when needed. `python -m briefcollector explain news` prints the concrete calls.
+#
+# Input types per section:
+#   rss: [feed ids from feeds.yaml]
+#   google_news: {queries: [...], editions: [US, PK]}   Google News search syntax (OR, "phrase", -word, site:)
+#   gdelt: {queries: [...]}                             GDELT syntax ((a OR b), "phrase", sourcecountry:XX, domain:)
+#   guardian: {queries: [...], section: world}          needs GUARDIAN_API_KEY secret, skipped otherwise
+#   cisa_kev: {} | arch_tracker: {watch: [...]} | arxiv: {queries: [...]} | biorxiv: {...}
+#   hackernews: {min_points: N} | github_search: {min_stars: N}
+# include_any: keywords an article from a *broad* feed must match to enter the section.
+# exclude: drops matching articles. Plain words match whole words; /regex/ for patterns.
+
+timezone: Asia/Karachi
+
+embedding:
+  backend: model2vec              # model2vec (default) | tfidf
+  model: minishlab/potion-base-8M
+  threshold:                      # cosine similarity needed to join a story; tune after a week of output
+    model2vec: 0.72
+    tfidf: 0.32
+  max_gap_hours: 36
+  entity_threshold: 0.55          # IDF-weighted overlap of names/numbers needed to join a story
+  entity_aliases:                 # phrase (lowercase) -> canonical entity; helps paraphrased headlines
+    "state bank of pakistan": sbp
+    "pakistan's central bank": sbp
+    "pakistan central bank": sbp
+    "pakistan stock exchange": psx
+    "kse-100": psx
+    truce: ceasefire
+    ceasefire: ceasefire
+    "european union": eu
+    "european commission": eu
+    "federal reserve": fed
+
+output:
+  max_bytes: 60000                # keep candidates files small enough for one cheap read
+  keep_days: 60
+
+briefs:
+  # ------------------------------------------------------------------ daily news
+  news:
+    lookback_hours: 30
+    max_clusters_per_section: 8
+    min_quality: 0.35             # rated domains below this are dropped (unrated domains pass)
+    metrics: [btc, eth, usdpkr]
+    exclude: [cricket, football, "Premier League", "World Cup", Olympics, NBA, NFL, tennis,
+              celebrity, Bollywood, Hollywood, "box office", Netflix, "TV series", "video game", gaming,
+              Grammy, Oscars, "music video", horoscope, "fashion week",
+              ransomware, malware, "zero-day", CVE, "data breach", phishing]
+    sections:
+      ai:
+        label: AI
+        include_any: ["artificial intelligence", AI, "machine learning", LLM, "language model", OpenAI,
+                      Anthropic, Claude, DeepMind, Gemini, ChatGPT, GPT, "neural network", chatbot, Nvidia]
+        inputs:
+          - rss: [openai_news, deepmind_blog, hf_blog, verge_ai, techcrunch_ai, mittr_ai, arstechnica]
+          - google_news:
+              queries:
+                - 'OpenAI OR Anthropic OR "Google DeepMind" OR xAI OR "Meta AI" OR "Microsoft AI"'
+                - '"open-weight" OR "open source model" OR DeepSeek OR Qwen OR Mistral OR Llama'
+                - '"AI Act" OR "AI regulation" OR "AI safety" OR "AI policy" OR "AI executive order"'
+                - 'Anthropic Claude'
+          - gdelt:
+              queries:
+                - '(OpenAI OR Anthropic OR DeepMind OR DeepSeek OR "large language model")'
+      stem:
+        label: STEM
+        include_any: [study, researchers, scientists, physics, mathematics, mathematician, biology, genome,
+                      gene, CRISPR, protein, quantum, astronomy, telescope, vaccine, "clinical trial",
+                      FDA, biotech, chemistry, Nobel, "Nature", "Science journal", cell, neuroscience]
+        inputs:
+          - rss: [quanta, science_news, bbc_science, newscientist, phys_org, statnews]
+          - google_news:
+              queries:
+                - 'breakthrough (physics OR mathematics OR biology OR chemistry) study'
+                - 'biotech OR "gene therapy" OR CRISPR OR "FDA approves"'
+      politics:
+        label: Politics
+        min_independent: 2        # at least two unrelated outlets, or a primary source
+        exclude: ["opinion:", "op-ed", "editorial"]
+        include_any: [government, minister, president, election, parliament, ceasefire, war, sanctions,
+                      summit, court, military, treaty, protest, IMF, "National Assembly", Senate, Punjab]
+        inputs:
+          - rss: [bbc_world, npr_world, aljazeera, dawn_pakistan, tribune_pakistan]
+          - google_news:
+              editions: [PK]
+              queries:
+                - 'Pakistan (government OR "National Assembly" OR "Supreme Court" OR IMF OR Punjab)'
+          - google_news:
+              editions: [US]
+              queries:
+                - 'ceasefire OR sanctions OR election results OR summit'
+          - gdelt:
+              queries:
+                - '(government OR minister OR parliament) sourcecountry:PK'
+          - guardian:
+              section: world
+              queries: ['ceasefire OR sanctions OR election OR Pakistan']
+      crypto:
+        label: Crypto
+        exclude: [hack, exploit, scam, drainer, "price prediction", memecoin, airdrop]
+        inputs:
+          - rss: [coindesk, theblock, decrypt]
+          - google_news:
+              queries:
+                - 'Bitcoin OR Ethereum (ETF OR regulation OR SEC OR MiCA)'
+                - 'Pakistan crypto OR PVARA OR "virtual assets"'
+      pkmoney:
+        label: Pakistan money
+        include_any: [SBP, "State Bank", "policy rate", "interest rate", PSX, KSE, rupee, inflation, CPI,
+                      petrol, diesel, "petroleum prices", IMF, budget, remittances, reserves, "current account"]
+        inputs:
+          - rss: [dawn_business, tribune_business, brecorder]
+          - google_news:
+              editions: [PK]
+              queries:
+                - '"State Bank of Pakistan" OR "policy rate" OR SBP reserves'
+                - 'PSX OR KSE-100'
+                - 'petrol price Pakistan OR "petroleum prices"'
+                - 'Pakistan CPI inflation'
+
+  # ------------------------------------------------------------------ daily security
+  security:
+    lookback_hours: 30
+    max_clusters_per_section: 10
+    min_quality: 0.35
+    # Anything matching these gets the "watchlist" flag and a ranking bonus: Rafae's software list.
+    watch_terms: [EndeavourOS, "Arch Linux", "Linux kernel", OpenSSH, sudo, systemd, glibc, "Windows 11",
+                  Dell, "Intel CPU", NVIDIA, Xiaomi, HyperOS, Android, Chrome, Chromium, Firefox, "VS Code",
+                  "Visual Studio Code", PyPI, CRAN, LaTeX, Git, GitHub, Gmail, "Google account", "Google Drive",
+                  Excel, "Microsoft Teams", WhatsApp, "Azure DevOps", Frappe, ERPNext, CureMD, Anthropic, Claude,
+                  Easypaisa, NayaPay, JazzCash, "Standard Chartered", Binance, Upwork, Fiverr, LinkedIn]
+    sections:
+      kev:
+        label: Actively exploited (CISA KEV)
+        cluster: false
+        inputs:
+          - cisa_kev: {}
+      arch:
+        label: Arch Linux
+        cluster: false
+        allow_undated: true
+        inputs:
+          - arch_tracker:
+              min_severity: High
+              watch: [linux, linux-lts, linux-firmware, intel-ucode, nvidia, nvidia-utils, openssh, openssl,
+                      sudo, systemd, glibc, bash, curl, xz, gnupg, polkit, git, python, r, firefox, code,
+                      texlive-bin, ghostscript, libxml2, expat, zlib, glib2, gtk3, mesa, pipewire, networkmanager]
+          - rss: [arch_advisories]
+      news:
+        label: Security news
+        inputs:
+          - rss: [bleepingcomputer, therecord, krebs, thehackernews, securityweek, cisa_advisories]
+          - google_news:
+              editions: [PK]
+              queries:
+                - 'Easypaisa OR JazzCash OR NayaPay OR "Standard Chartered" (scam OR fraud OR breach OR phishing)'
+          - google_news:
+              queries:
+                - 'WhatsApp OR Binance (phishing OR scam OR vulnerability OR breach)'
+                - '(hospital OR healthcare OR EHR) (ransomware OR breach)'
+                - '"post-quantum" OR "quantum computer" encryption'
+
+  # ------------------------------------------------------------------ weekly research
+  research:
+    lookback_hours: 170
+    max_clusters_per_section: 12
+    min_quality: 0.0
+    cluster: false
+    enrich: false
+    sections:
+      sciml:
+        label: SciML and UDEs
+        inputs:
+          - arxiv:
+              queries:
+                - 'abs:"universal differential equation" OR abs:"neural ODE" OR abs:"neural ordinary differential" OR abs:"scientific machine learning"'
+                - 'abs:"physics-informed" AND (cat:cs.LG OR cat:math.DS OR cat:stat.ML)'
+      contagion:
+        label: Network contagion
+        inputs:
+          - arxiv:
+              queries:
+                - '(abs:epidemic OR abs:SIR OR abs:SIS OR abs:contagion) AND (abs:network OR abs:graph)'
+                - 'abs:"information diffusion" OR abs:virality OR abs:"social contagion" OR abs:"misinformation spread"'
+      symreg:
+        label: Symbolic regression
+        inputs:
+          - arxiv:
+              queries:
+                - 'abs:"symbolic regression" OR abs:"equation discovery" OR abs:SINDy OR abs:"sparse identification of nonlinear"'
+      gem:
+        label: Metabolic modelling
+        inputs:
+          - biorxiv:
+              server: biorxiv
+              categories: [systems biology, bioinformatics, microbiology, synthetic biology, bioengineering]
+              keywords: ['genome-scale metabolic', 'flux balance', 'constraint-based', 'polyhydroxy', '\bPHB\b', '\bPHA\b', 'metabolic model']
+          - arxiv:
+              queries:
+                - 'abs:"genome-scale metabolic" OR abs:"flux balance analysis" OR abs:"constraint-based model"'
+      tools:
+        label: Tools gaining traction
+        inputs:
+          - hackernews: {min_points: 250}
+          - github_search: {min_stars: 300}

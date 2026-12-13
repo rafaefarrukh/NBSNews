@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>The Verge AI</title><link>https://example.org/</link><description>test</description>
+<item>
+<title>OpenAI's Orion-Lite reasoning model is cheaper and faster</title><link>https://www.theverge.com/ai-artificial-intelligence/800001/openai-orion-lite</link><pubDate>Sat, 12 Dec 2026 07:00:00 GMT</pubDate>
+<description><![CDATA[OpenAI released Orion-Lite, a smaller reasoning model it says is cheaper and faster for developers.]]></description>
+</item>
+<item>
+<title>EU publishes draft code of practice for general-purpose AI models</title><link>https://www.theverge.com/policy/800002/eu-code-of-practice-ai</link><pubDate>Sat, 12 Dec 2026 11:00:00 GMT</pubDate>
+<description><![CDATA[The European Commission published a draft code of practice for providers of general-purpose AI models under the AI Act.]]></description>
+</item>
+</channel></rss>

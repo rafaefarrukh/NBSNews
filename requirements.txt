@@ -1,0 +1,11 @@
+# Tested versions (Dec 2026). Upper bounds keep a scheduled job from breaking on a major release.
+feedparser>=6.0.14,<7
+trafilatura>=2.4,<3
+tldextract>=5.4,<6
+model2vec>=0.13,<1
+googlenewsdecoder>=0.2.2,<0.3
+scikit-learn>=1.9,<2
+numpy>=2.5,<3
+requests>=2.34,<3
+PyYAML>=6.0.3,<7
+pytest>=9,<10

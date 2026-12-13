@@ -1,0 +1,21 @@
+# URL prefix -> fixture file (longest prefix wins)
+https://www.dawn.com/feeds/business: dawn_business.xml
+https://tribune.com.pk/feed/business: tribune_business.xml
+https://www.brecorder.com/feeds/latest-news: brecorder.xml
+https://news.google.com/rss/search?q=%22State+Bank+of+Pakistan%22: gnews_pkmoney.xml
+https://api.gdeltproject.org/api/v2/doc/doc?query=%28government: gdelt_pk.json
+https://feeds.bbci.co.uk/news/world/rss.xml: bbc_world.xml
+https://feeds.npr.org/1004/rss.xml: npr_world.xml
+https://www.aljazeera.com/xml/rss/all.xml: aljazeera.xml
+https://www.dawn.com/feeds/pakistan: dawn_pakistan.xml
+https://openai.com/news/rss.xml: openai_news.xml
+https://www.theverge.com/rss/ai-artificial-intelligence/index.xml: verge_ai.xml
+https://techcrunch.com/category/artificial-intelligence/feed/: techcrunch_ai.xml
+https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json: cisa_kev.json
+https://security.archlinux.org/issues/all.json: arch_all.json
+https://api.coingecko.com/api/v3/simple/price: coingecko.json
+https://open.er-api.com/v6/latest/USD: erapi.json
+https://export.arxiv.org/api/query: arxiv.xml
+https://api.biorxiv.org/details/biorxiv/: biorxiv_p0.json
+https://hn.algolia.com/api/v1/search: hn.json
+https://api.github.com/search/repositories: github_search.json

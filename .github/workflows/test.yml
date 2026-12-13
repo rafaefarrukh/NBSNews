@@ -1,0 +1,21 @@
+name: test
+on:
+  push:
+    paths: ["briefcollector/**", "config/**", "tests/**", "requirements.txt"]
+  pull_request:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -p no:warnings
+      - name: Config loads and expands
+        run: |
+          python -m briefcollector explain news
+          python -m briefcollector explain security
+          python -m briefcollector explain research

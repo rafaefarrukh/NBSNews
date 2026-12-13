@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:arxiv="http://arxiv.org/schemas/atom">
+<title>arXiv Query</title>
+<entry><id>http://arxiv.org/abs/2612.09001v1</id><published>2026-12-10T17:00:00Z</published><updated>2026-12-10T17:00:00Z</updated>
+<title>Universal Differential Equations for Example Contagion on Networks</title>
+<summary>Test fixture abstract: we combine a network SIR model with a neural network term and recover the missing interaction by symbolic regression.</summary>
+<author><name>A. Example</name></author><author><name>B. Fixture</name></author>
+<link href="http://arxiv.org/abs/2612.09001v1" rel="alternate" type="text/html"/>
+<arxiv:primary_category term="cs.LG"/></entry>
+<entry><id>http://arxiv.org/abs/2611.00001v2</id><published>2026-11-01T17:00:00Z</published><updated>2026-11-02T17:00:00Z</updated>
+<title>An older paper outside the window</title><summary>Old.</summary><author><name>C. Old</name></author>
+<arxiv:primary_category term="cs.LG"/></entry>
+</feed>

@@ -1,0 +1,86 @@
+# briefs-collector
+
+Collects, filters, scores and clusters news so that Claude only has to select and summarise.
+Feeds Rafae's daily news, daily security and weekly research briefs.
+
+```
+GitHub Actions (06:37 Lahore)                         Claude scheduled task (08:00 Lahore)
+ profile.yaml ─► collect ─► filter ─► dedup ─► cluster ─► score ─► enrich ─► candidates/<brief>/latest.json
+                RSS, Google News,  window,   same URL   model2vec  independent  decode GN     │
+                GDELT, Guardian,   blocklist, or title   + entity   sources,     links, lead   ▼
+                KEV, Arch, arXiv,  exclusions, quality   overlap    quality,     text          curl raw file ─► select & write ─► briefs page
+                bioRxiv, HN, GitHub                                 recency                                     (fallback: web search)
+```
+
+## Why this design
+
+* **Cheap for Claude**: one file read per brief instead of 15 to 30 search and fetch calls.
+* **Less bias**: sources come from fixed feeds and scored, version-controlled lists, not from
+  whatever a search engine ranks that morning. Stories are ranked mainly by how many
+  *independent* outlets covered them: wire copies (Reuters, AP, AFP text republished elsewhere),
+  near-identical text, and shared newsrooms (`same_owner`) count once.
+* **Every story keeps all its sources**, with quality scores, so the page can list them.
+* The Claude task falls back to web search if the file is missing or stale.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `config/profile.yaml` | Briefs, sections, inputs (feeds, queries), exclusions, thresholds |
+| `config/feeds.yaml` | Feed catalogue (ids used by the profile) |
+| `config/sources.yaml` | Block list, trusted list, quality overrides, primary sources, shared newsrooms |
+| `data/domain_pc1.csv` | Domain quality ratings, Lin et al. 2023 (CC BY 4.0, see below) |
+| `briefcollector/` | The pipeline (`adapters/` = one module per source type) |
+| `candidates/<brief>/` | Output: `latest.json` plus one dated file per day (kept 60 days) |
+| `state/` | Run-to-run memory (Arch ids already seen, previous PKR rate) |
+| `claude/` | Prompts for the Claude scheduled tasks and for updating interests |
+| `tests/` | Offline tests with fictional fixtures |
+
+## Commands
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q                        # offline tests
+python -m briefcollector explain news      # what the profile expands to
+python -m briefcollector check-feeds       # fetch every feed once, report dead ones
+python -m briefcollector run news          # real run, writes candidates/news/latest.json
+python -m briefcollector run news --no-enrich --no-model   # faster, TF-IDF clustering
+```
+
+## Setup (once)
+
+1. Create the GitHub repo `rafaefarrukh/NBSNews` (**public**: the Claude task reads
+   `raw.githubusercontent.com` without credentials, and Actions minutes are free on public repos).
+   Note that this makes the interest profile and source lists public.
+2. Push this code. In *Settings > Actions > General*, allow "Read and write permissions" for
+   `GITHUB_TOKEN` so the workflow can commit candidates.
+3. Optional: add a free Guardian Open Platform key as the repository secret `GUARDIAN_API_KEY`
+   (without it the Guardian inputs are skipped, not failed).
+4. Run the `collect` workflow once by hand (*Actions > collect > Run workflow*) and check the job
+   summary: it lists stories per section and every input that failed.
+5. Point the Claude scheduled tasks at the prompts in `claude/`.
+
+## Operating notes
+
+* **Schedules can slip.** GitHub may delay or drop scheduled runs when busy; the job runs 80
+  minutes before the Claude tasks, which check `generated_at` and fall back to web search.
+  Public repos disable schedules after 60 days without activity; the daily data commit counts as activity.
+* **Tuning clustering.** If stories that belong together are split, lower
+  `embedding.threshold.model2vec` (or `entity_threshold`) a little; if unrelated stories merge, raise it.
+  Add paraphrase pairs to `entity_aliases` (e.g. `"pakistan central bank": sbp`).
+* **Blocking or trusting a source.** Tell Claude "block X because Y" or "trust Z"; it edits
+  `config/sources.yaml` with a reason and a date and commits. `git log -p config/sources.yaml` is the history.
+* **Google News links** are opaque redirects. The outlet comes from each item's `<source>` element;
+  links are decoded (googlenewsdecoder) only for articles that end up in the output. If decoding
+  stops working, the Google link is kept, and it still opens the article.
+* **GDELT** asks for at most one request per 5 seconds; the client waits 6.
+* **PKR/USD** is a market reference rate from ExchangeRate-API, not the SBP interbank rate.
+
+## Data and attribution
+
+Domain quality scores: Lin, H., Lasser, J., Lewandowsky, S., Cole, R., Gully, A., Rand, D. G., &
+Pennycook, G. (2023). High level of correspondence across different news domain quality rating sets.
+*PNAS Nexus*, 2(9), pgad286. https://doi.org/10.1093/pnasnexus/pgad286. Data:
+https://github.com/hauselin/domain-quality-ratings, licensed CC BY 4.0 (`data/domain_pc1.LICENSE`).
+Exchange rates: Rates By Exchange Rate API (https://www.exchangerate-api.com). Crypto prices: CoinGecko.

@@ -1,0 +1,49 @@
+# Feed catalogue. Profiles refer to feeds by id.
+#   broad: true  -> the feed covers many topics; articles are kept only if they match the
+#                   section's include_any keywords.
+# Run `python -m briefcollector check-feeds` after editing: it fetches each feed once and
+# reports item counts, so dead or moved URLs show up immediately.
+# Seed ideas for more feeds: kite_feeds.json in github.com/kagisearch/kite-public (MIT).
+
+# ---------- AI ----------
+openai_news:      {url: "https://openai.com/news/rss.xml", label: "OpenAI"}
+deepmind_blog:    {url: "https://deepmind.google/blog/rss.xml", label: "Google DeepMind"}
+hf_blog:          {url: "https://huggingface.co/blog/feed.xml", label: "Hugging Face"}
+verge_ai:         {url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml", label: "The Verge"}
+techcrunch_ai:    {url: "https://techcrunch.com/category/artificial-intelligence/feed/", label: "TechCrunch"}
+mittr_ai:         {url: "https://www.technologyreview.com/topic/artificial-intelligence/feed", label: "MIT Technology Review"}
+arstechnica:      {url: "https://feeds.arstechnica.com/arstechnica/index", label: "Ars Technica", broad: true}
+
+# ---------- STEM ----------
+quanta:           {url: "https://www.quantamagazine.org/feed/", label: "Quanta Magazine"}
+science_news:     {url: "https://www.science.org/rss/news_current.xml", label: "Science"}
+newscientist:     {url: "https://www.newscientist.com/feed/home/", label: "New Scientist", broad: true}
+phys_org:         {url: "https://phys.org/rss-feed/", label: "Phys.org", broad: true}
+statnews:         {url: "https://www.statnews.com/feed/", label: "STAT", broad: true}
+bbc_science:      {url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml", label: "BBC News"}
+
+# ---------- World / politics ----------
+bbc_world:        {url: "https://feeds.bbci.co.uk/news/world/rss.xml", label: "BBC News", country: "United Kingdom"}
+aljazeera:        {url: "https://www.aljazeera.com/xml/rss/all.xml", label: "Al Jazeera", broad: true, country: "Qatar"}
+npr_world:        {url: "https://feeds.npr.org/1004/rss.xml", label: "NPR", country: "United States"}
+dawn_pakistan:    {url: "https://www.dawn.com/feeds/pakistan", label: "Dawn", country: "Pakistan"}
+tribune_pakistan: {url: "https://tribune.com.pk/feed/pakistan", label: "The Express Tribune", country: "Pakistan"}
+
+# ---------- Crypto ----------
+coindesk:         {url: "https://www.coindesk.com/arc/outboundfeeds/rss/", label: "CoinDesk"}
+theblock:         {url: "https://www.theblock.co/rss.xml", label: "The Block"}
+decrypt:          {url: "https://decrypt.co/feed", label: "Decrypt"}
+
+# ---------- Pakistan economy ----------
+dawn_business:    {url: "https://www.dawn.com/feeds/business", label: "Dawn", country: "Pakistan"}
+tribune_business: {url: "https://tribune.com.pk/feed/business", label: "The Express Tribune", country: "Pakistan"}
+brecorder:        {url: "https://www.brecorder.com/feeds/latest-news", label: "Business Recorder", broad: true, country: "Pakistan"}
+
+# ---------- Security ----------
+bleepingcomputer: {url: "https://www.bleepingcomputer.com/feed/", label: "BleepingComputer"}
+therecord:        {url: "https://therecord.media/feed", label: "The Record"}
+krebs:            {url: "https://krebsonsecurity.com/feed/", label: "Krebs on Security"}
+thehackernews:    {url: "https://feeds.feedburner.com/TheHackersNews", label: "The Hacker News"}
+securityweek:     {url: "https://www.securityweek.com/feed/", label: "SecurityWeek"}
+arch_advisories:  {url: "https://security.archlinux.org/advisory/feed.atom", label: "Arch Linux security advisories"}
+cisa_advisories:  {url: "https://www.cisa.gov/cybersecurity-advisories/all.xml", label: "CISA advisories"}
