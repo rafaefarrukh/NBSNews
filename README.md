@@ -28,11 +28,11 @@ GitHub Actions (06:37 Lahore)                         Claude scheduled task (08:
 |---|---|
 | `config/profile.yaml` | Briefs, sections, inputs (feeds, queries), exclusions, thresholds |
 | `config/feeds.yaml` | Feed catalogue (ids used by the profile) |
-| `config/sources.yaml` | Block list, trusted list, quality overrides, primary sources, shared newsrooms |
+| `config/sources.yaml` | Block list, trusted list, aggregators, quality overrides, primary sources, shared newsrooms |
 | `data/domain_pc1.csv` | Domain quality ratings, Lin et al. 2023 (CC BY 4.0, see below) |
 | `briefcollector/` | The pipeline (`adapters/` = one module per source type) |
 | `candidates/<brief>/` | Output: `latest.json` plus one dated file per day (kept 60 days) |
-| `state/` | Run-to-run memory (Arch ids already seen, previous PKR rate) |
+| `state/` | Run-to-run memory (Arch ids already seen, previous PKR rate) and `replay/<brief>.json.gz`, the last run's articles |
 | `claude/` | Prompts for the Claude scheduled tasks and for updating interests |
 | `tests/` | Offline tests with fictional fixtures |
 
@@ -46,6 +46,7 @@ python -m briefcollector explain news      # what the profile expands to
 python -m briefcollector check-feeds       # fetch every feed once, report dead ones
 python -m briefcollector run news          # real run, writes candidates/news/latest.json
 python -m briefcollector run news --no-enrich --no-model   # faster, TF-IDF clustering
+python -m briefcollector replay news       # re-cluster and re-rank the last run's saved articles offline
 ```
 
 ## Setup (once)
@@ -66,9 +67,20 @@ python -m briefcollector run news --no-enrich --no-model   # faster, TF-IDF clus
 * **Schedules can slip.** GitHub may delay or drop scheduled runs when busy; the job runs 80
   minutes before the Claude tasks, which check `generated_at` and fall back to web search.
   Public repos disable schedules after 60 days without activity; the daily data commit counts as activity.
-* **Tuning clustering.** If stories that belong together are split, lower
+* **Tuning clustering.** Each run saves its de-duplicated articles to `state/replay/<brief>.json.gz`
+  (git history keeps earlier days), so `python -m briefcollector replay news` shows the effect of a
+  change on real data without fetching anything. If stories that belong together are split, lower
   `embedding.threshold.model2vec` (or `entity_threshold`) a little; if unrelated stories merge, raise it.
-  Add paraphrase pairs to `entity_aliases` (e.g. `"pakistan central bank": sbp`).
+  Add paraphrase pairs to `entity_aliases` (e.g. `"pakistan central bank": sbp`). Built-in guards:
+  headlines with conflicting figures ($571M vs $197.2M) never join; names frequent in the run
+  (OpenAI, Bitcoin) cannot link two articles on their own; clusters of the same event worded
+  differently ("prices reduced" vs "petrol down Rs2") are merged when their distinctive words overlap.
+* **Source counts.** `independent_sources` counts syndication groups (wire copies and shared
+  newsrooms once). `rated_sources` counts those led by a rated (quality >= 0.6), trusted or primary
+  outlet. Ranking uses rated + 0.5 x the rest; `aggregators` in `sources.yaml` (Digg, TradingView...)
+  count 0. Pakistani outlets are mostly unrated, so trusting good ones raises their stories.
+* **`require_any`** on a section keeps only articles matching at least one keyword, whatever the
+  input. Security news uses it, because keyword searches also return product launches and quote pages.
 * **Blocking or trusting a source.** Tell Claude "block X because Y" or "trust Z"; it edits
   `config/sources.yaml` with a reason and a date and commits. `git log -p config/sources.yaml` is the history.
 * **Google News links** are opaque redirects. The outlet comes from each item's `<source>` element;
