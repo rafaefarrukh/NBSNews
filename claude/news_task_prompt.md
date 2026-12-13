@@ -30,7 +30,7 @@ Load the tools with ToolSearch query "select:mcp__claude-artifacts__db_get,mcp__
    "independent_sources":<number from the cluster>,
    "sources":[{"outlet":"...","url":"https://...","title":"..."}],
    "badges":[]}]}
-sources: the cluster's sources in file order, at most 8. badges may contain only "unverified". Every url must start with https://. Keep the PKR/USD "change" text as given: it says the figure is a reference rate, not the SBP interbank rate.
+sources: the cluster's sources in file order, at most 8. badges may contain only "unverified". Every url must start with https://. Keep the PKR/USD "change" text as given: it says the figure is a reference rate, not the SBP interbank rate. If db_write returns an error, fix the cause (stale ifVersion: db_get again and use its version; too large: shorten summaries or drop sources; malformed field: fix it) and retry, up to 3 attempts. After a successful write, db_get the path to confirm it saved before notifying.
 
 STEP 5. NOTIFY
 If the save succeeded, send one short message with SendUserMessage: "Daily news brief is up: <top item title>. <N> items: <counts per section, e.g. AI 3, Politics 2>. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh"

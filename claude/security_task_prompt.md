@@ -29,7 +29,7 @@ Load the tools with ToolSearch query "select:mcp__claude-artifacts__db_get,mcp__
  "items":[{"id":"<cluster id or cve id>","section":"affects|cve|crypto-ai|breach","title":"...","summary":"...","url":"https://...","source":"...","published":"YYYY-MM-DD",
    "independent_sources":<n>,"sources":[{"outlet":"...","url":"https://...","title":"..."}],
    "badges":[],"action":"<only for affects items>","command":"<one exact shell command, only if one applies>"}]}
-badges: "urgent", "action", "affects", "unverified". Every affects item gets "affects" plus "urgent" or "action". If something in affects is urgent, make it the top item.
+badges: "urgent", "action", "affects", "unverified". Every affects item gets "affects" plus "urgent" or "action". If something in affects is urgent, make it the top item. If db_write returns an error, fix the cause (stale ifVersion: db_get again and use its version; too large: shorten summaries or drop sources; malformed field: fix it) and retry, up to 3 attempts. After a successful write, db_get the path to confirm it saved before notifying.
 
 STEP 4. NOTIFY
 SendUserMessage: "Security brief is up: <top item title>. <N> items; <'No action needed today' or 'Action needed: <short list>'>. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh" Always name any urgent action in the message itself. Add one line if the collector file had problems. If saving failed, send the full brief as a message and say why the page was not updated. Do not create files or other artifacts.
