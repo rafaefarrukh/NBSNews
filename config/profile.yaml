@@ -8,7 +8,7 @@
 #   guardian: {queries: [...], section: world}          needs GUARDIAN_API_KEY secret, skipped otherwise
 #   cisa_kev: {} | arch_tracker: {watch: [...]} | arxiv: {queries: [...]} | biorxiv: {...}
 #   hackernews: {min_points: N} | github_search: {min_stars: N}
-# include_any: keywords an article from a *broad* feed must match to enter the section.
+# include_any: keywords an article from a *broad* feed or from GDELT must match to enter the section.
 # require_any: keywords *every* article of the section must match (keyword searches drift).
 # exclude: drops matching articles. Plain words match whole words; /regex/ for patterns.
 

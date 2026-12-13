@@ -130,3 +130,23 @@ def test_replay_roundtrip(tmp_path):
     replay.save([a], "news", NOW, tmp_path)
     now, arts = replay.load(tmp_path / "replay" / "news.json.gz")
     assert now == NOW and arts[0].title == a.title and arts[0].quality == 0.83 and arts[0].published == a.published
+
+
+def test_throttled_host_cools_down_once_then_fails_fast(monkeypatch):
+    from briefcollector import fetch
+
+    class R:
+        status_code, headers = 503, {}
+
+    calls, sleeps = [], []
+    c = fetch.HttpClient(retries=2)
+    monkeypatch.setattr(c.s, "get", lambda *a, **k: calls.append(1) or R())
+    monkeypatch.setattr(fetch.time, "sleep", lambda s: sleeps.append(s))
+    for _ in range(6):
+        with pytest.raises(fetch.FetchError):
+            c.get("https://news.google.com/rss/search?q=x")
+    assert sleeps.count(fetch.COOLDOWN_SECONDS) == 1
+    n = len(calls)
+    with pytest.raises(fetch.FetchError):
+        c.get("https://news.google.com/rss/search?q=y")
+    assert len(calls) == n          # no request once the host is given up on
