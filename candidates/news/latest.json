@@ -1,0 +1,1360 @@
+{
+ "schema": 1,
+ "brief": "news",
+ "date": "2026-12-13",
+ "generated_at": "2026-12-13T08:05Z",
+ "health": "ok",
+ "window": {
+  "from": "2026-12-12T02:05Z",
+  "to": "2026-12-13T08:05Z"
+ },
+ "metrics": [
+  {
+   "label": "BTC",
+   "value": "$48,582",
+   "change": "+2.3% 24h",
+   "source": "CoinGecko",
+   "url": "https://www.coingecko.com/en/coins/bitcoin"
+  },
+  {
+   "label": "ETH",
+   "value": "$1,492",
+   "change": "+2.2% 24h",
+   "source": "CoinGecko",
+   "url": "https://www.coingecko.com/en/coins/ethereum"
+  },
+  {
+   "label": "PKR/USD",
+   "value": "277.26",
+   "change": "reference rate, not SBP interbank",
+   "source": "ExchangeRate-API",
+   "url": "https://www.exchangerate-api.com",
+   "as_of": "Sun, 13 Dec 2026 00:02:32 +0000"
+  }
+ ],
+ "sections": {
+  "ai": {
+   "label": "AI",
+   "clusters": [
+    {
+     "id": "ai-126a13ee",
+     "headline": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+     "score": 4.3805,
+     "independent_sources": 5,
+     "articles": 6,
+     "first_seen": "2026-12-12T03:43Z",
+     "last_seen": "2026-12-12T18:37Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": {
+      "text": "This past week, two former safety employees — one from Anthropic and one from OpenAI — announced plans to take their fight for AI safety outside the labs and into the legislative arena. They’re part of a growing cohort of AI insiders who’ve come to believe that the companies developing the world’s m",
+      "from": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+      "kind": "article text"
+     },
+     "teaser": "Former OpenAI and Anthropic safety employees are pushing for legislation to slow frontier AI development, citing concerns that competitive pressures inside the labs have undermined efforts to ensure AI safety.",
+     "sources": [
+      {
+       "outlet": "TechCrunch",
+       "domain": "techcrunch.com",
+       "url": "https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers",
+       "title": "Ex-OpenAI and Anthropic safety insiders turn to lawmakers to rein in former employers",
+       "published": "2026-12-12T18:00Z",
+       "quality": 0.89,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:techcrunch_ai",
+        "gnews:ai:1.0"
+       ]
+      },
+      {
+       "outlet": "Tech Xplore",
+       "domain": "techxplore.com",
+       "url": "https://techxplore.com/news/2026-12-openai-ai.html",
+       "title": "OpenAI launches new model amid growing calls to slow AI race",
+       "published": "2026-12-12T09:25Z",
+       "quality": 0.85,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:ai:1.0"
+       ]
+      },
+      {
+       "outlet": "Crypto Briefing",
+       "domain": "cryptobriefing.com",
+       "url": "https://cryptobriefing.com/anthropic-claude-share-ai-rd-26-percent",
+       "title": "Former Anthropic researcher says Claude’s share of the company’s AI R&D hit 26%",
+       "published": "2026-12-12T03:43Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "KarloBag.eu",
+       "domain": "karlobag.eu",
+       "url": "https://karlobag.eu/en/technology/former-openai-and-anthropic-safety-researchers-seek-legal-limits-on-advanced-ai-ff0w1",
+       "title": "OpenAI and Anthropic: Calls for Stronger AI Regulation",
+       "published": "2026-12-12T18:17Z",
+       "quality": null,
+       "primary": false,
+       "group": 3,
+       "via": [
+        "gnews:ai:1.2"
+       ]
+      }
+     ],
+     "more_sources": 2
+    },
+    {
+     "id": "ai-dc88e1ad",
+     "headline": "Dario Amodei: \"I don't think we should train Claude to take away people's agency\"",
+     "score": 3.9842,
+     "independent_sources": 3,
+     "articles": 4,
+     "first_seen": "2026-12-12T12:17Z",
+     "last_seen": "2026-12-13T05:29Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": {
+      "text": "Anthropic CEO Dario Amodei says he asks Claude for advice on company decisions – but he doesn't think it should be trained to take away people's agency. \"I do ask Claude for advice on company decisions,\" he told 60 Minutes correspondent Ross Douthat in an interview airing Sunday. Amodei said he asks",
+      "from": "https://www.cbsnews.com/news/anthropics-dario-amodei-claude-60-minutes-preview",
+      "kind": "article text"
+     },
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "CBS News",
+       "domain": "cbsnews.com",
+       "url": "https://www.cbsnews.com/video/dario-amodei-claude-training-anthropic-artificial-intelligence",
+       "title": "Dario Amodei: \"I don't think we should train Claude to take away people's agency\"",
+       "published": "2026-12-12T12:17Z",
+       "quality": 0.88,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "CBS News",
+       "domain": "cbsnews.com",
+       "url": "https://www.cbsnews.com/news/anthropics-dario-amodei-claude-60-minutes-preview",
+       "title": "Anthropic's Dario Amodei: \"I don't think we should train Claude to take away people's agency or tell them what to do\"",
+       "published": "2026-12-12T12:49Z",
+       "quality": 0.88,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:ai:1.0",
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "India Today",
+       "domain": "indiatoday.in",
+       "url": "https://www.indiatoday.in/amp/technology/news/story/ceo-dario-amodei-says-he-asks-claude-for-advice-on-company-decisions-3060186-2026-12-13",
+       "title": "CEO Dario Amodei says he asks Claude for advice on company decisions",
+       "published": "2026-12-13T05:29Z",
+       "quality": 0.78,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "Moneycontrol.com",
+       "domain": "moneycontrol.com",
+       "url": "https://www.moneycontrol.com/technology/anthropic-ceo-dario-amodei-says-he-seeks-claude-s-advice-but-ai-must-not-take-away-human-agency-article-14102515.html",
+       "title": "Anthropic CEO Dario Amodei says he seeks Claude's advice, but AI must not take away human agency",
+       "published": "2026-12-13T03:42Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:ai:1.3"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ai-77c98f6c",
+     "headline": "‘We Should All Be Worried:’ Over 200 Experts Slam Anthropic, OpenAI Over Cryptography Restrictions",
+     "score": 3.852,
+     "independent_sources": 3,
+     "articles": 4,
+     "first_seen": "2026-12-12T18:48Z",
+     "last_seen": "2026-12-13T06:21Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": {
+      "text": "A coalition of cryptography experts and academics is slamming Anthropic's decision to limit types of cryptography research on its AI platforms. In an open letter, the group said the restrictions have hamstrung their ability to test the encryption systems that underpin private communication on the in",
+      "from": "https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12",
+      "kind": "article text"
+     },
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Benzinga",
+       "domain": "benzinga.com",
+       "url": "https://www.benzinga.com/markets/tech/26/12/64104423/we-should-all-be-worried-over-200-experts-slam-anthropic-openai-over-cryptography-restrictions",
+       "title": "‘We Should All Be Worried:’ Over 200 Experts Slam Anthropic, OpenAI Over Cryptography Restrictions",
+       "published": "2026-12-13T06:21Z",
+       "quality": 0.91,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:ai:1.0"
+       ]
+      },
+      {
+       "outlet": "Business Insider",
+       "domain": "businessinsider.com",
+       "url": "https://www.businessinsider.com/anthropic-cryptography-research-ban-open-letter-academics-encryption-cybersecurity-2026-12",
+       "title": "Over 200 academics and industry leaders slam Anthropic’s cryptography research limits: 'We should all be worried'",
+       "published": "2026-12-12T18:48Z",
+       "quality": 0.8,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:ai:1.0",
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "BGNES",
+       "domain": "bgnes.com",
+       "url": "https://www.bgnes.com/science/more-than-200-scientists-and-business-representatives-have-criticized-anthropic-s-restrictions-on-cryptography-research",
+       "title": "More than 200 scientists and business representatives have criticized Anthropic's restrictions on cryptography research",
+       "published": "2026-12-12T23:18Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "TradingView",
+       "domain": "tradingview.com",
+       "url": "https://www.tradingview.com/news/benzinga:d2346eb33094b:0-we-should-all-be-worried-over-200-experts-slam-anthropic-openai-over-cryptography-restrictions",
+       "title": "‘We Should All Be Worried:’ Over 200 Experts Slam Anthropic, OpenAI Over Cryptography Restrictions",
+       "published": "2026-12-13T06:21Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:ai:1.0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ai-8e7f2873",
+     "headline": "Math war erupts as OpenAI undercuts Anthropic proof claims",
+     "score": 3.836,
+     "independent_sources": 4,
+     "articles": 4,
+     "first_seen": "2026-12-12T17:21Z",
+     "last_seen": "2026-12-13T00:20Z",
+     "flags": [],
+     "lead": {
+      "text": "The AI math wars rage on. Just five days ago, mathematician Levent Alpöge at Anthropic claimed to have found solutions to many of math’s most important open questions, but shared no proof. Then, today, OpenAI posted purported proofs that overlap several of the same problems. It’s just the latest con",
+      "from": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims",
+      "kind": "article text"
+     },
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Scientific American",
+       "domain": "scientificamerican.com",
+       "url": "https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims",
+       "title": "Math war erupts as OpenAI undercuts Anthropic proof claims",
+       "published": "2026-12-13T00:20Z",
+       "quality": 0.86,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:ai:1.0"
+       ]
+      },
+      {
+       "outlet": "PPC Land",
+       "domain": "ppc.land",
+       "url": "https://ppc.land/12-news-sites-with-openai-deals-turn-away-anthropics-crawler-not-openais",
+       "title": "12 news sites with OpenAI deals turn away Anthropic's crawler, not OpenAI's",
+       "published": "2026-12-12T17:21Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:ai:1.0"
+       ]
+      },
+      {
+       "outlet": "RuntimeWire",
+       "domain": "runtimewire.com",
+       "url": "https://runtimewire.com/article/openai-claims-proofs-of-12-open-problems-in-new-math-repository-release",
+       "title": "OpenAI drops 12 math proofs five days after Anthropic researcher's Claude-assisted claims",
+       "published": "2026-12-12T19:06Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:ai:1.3"
+       ]
+      },
+      {
+       "outlet": "디지털투데이",
+       "domain": "digitaltoday.co.kr",
+       "url": "https://www.digitaltoday.co.kr/en/view/138532/openai-anthropic-face-dilemma-as-revenue-rises-but-token-share-flashes-warning",
+       "title": "OpenAI, Anthropic face dilemma as revenue rises but token share flashes warning",
+       "published": "2026-12-13T00:07Z",
+       "quality": null,
+       "primary": false,
+       "group": 3,
+       "via": [
+        "gnews:ai:1.1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "stem": {
+   "label": "STEM",
+   "clusters": [
+    {
+     "id": "stem-f47a00b2",
+     "headline": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion, FT reports",
+     "score": 3.7882,
+     "independent_sources": 3,
+     "articles": 8,
+     "first_seen": "2026-12-13T05:03Z",
+     "last_seen": "2026-12-13T07:45Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "also_matches": [
+      "pkmoney"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Reuters",
+       "domain": "reuters.com",
+       "url": "https://www.reuters.com/legal/transactional/astrazeneca-nears-deal-buy-rare-disease-biotech-rhythm-10-billion-ft-reports-2026-12-13",
+       "title": "AstraZeneca nears deal to buy obesity drugmaker Rhythm for $10 billion, FT reports",
+       "published": "2026-12-13T06:05Z",
+       "quality": 1.0,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:stem:1.1"
+       ]
+      },
+      {
+       "outlet": "TradingView",
+       "domain": "tradingview.com",
+       "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_FWN47O02T:0-astrazeneca-nears-10-billion-deal-to-buy-rare-disease-biotech-rhythm-pharmaceuticals-ft",
+       "title": "Astrazeneca Nears $10 Billion Deal To Buy Rare Disease Biotech Rhythm Pharmaceuticals - FT",
+       "published": "2026-12-13T05:03Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:stem:1.1"
+       ]
+      },
+      {
+       "outlet": "marketscreener.com",
+       "domain": "marketscreener.com",
+       "url": "https://www.marketscreener.com/news/astrazeneca-nears-a-10-billion-deal-to-buy-rare-disease-biotech-rhythm-according-to-the-financial-ce7850d9da8bf127",
+       "title": "AstraZeneca nears a $10 billion deal to buy rare disease biotech Rhythm, according to the Financial Times",
+       "published": "2026-12-13T05:06Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:stem:1.1"
+       ]
+      },
+      {
+       "outlet": "marketscreener.com",
+       "domain": "marketscreener.com",
+       "url": "https://www.marketscreener.com/news/astrazeneca-nears-deal-to-buy-rare-disease-biotech-rhythm-for-10-billion-ft-reports-ce7850d9da8bf121",
+       "title": "AstraZeneca nears deal to buy rare disease biotech Rhythm for $10 billion, FT reports",
+       "published": "2026-12-13T05:14Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:stem:1.1"
+       ]
+      }
+     ],
+     "more_sources": 4
+    },
+    {
+     "id": "stem-99746a7c",
+     "headline": "STAT+: Beam Therapeutics’ CRISPR therapy for sickle cell disease post strong results",
+     "score": 2.9768,
+     "independent_sources": 1,
+     "articles": 3,
+     "first_seen": "2026-12-12T15:00Z",
+     "last_seen": "2026-12-12T22:49Z",
+     "flags": [
+      "single_source",
+      "syndicated_copies_merged"
+     ],
+     "lead": {
+      "text": "NEW ORLEANS — A one-time therapy from Beam Therapeutics that uses a more precise, gentler form of CRISPR gene editing eliminated episodes of severe pain in people with sickle cell disease — study results presented Saturday that experts said have the potential to establish a new benchmark for the tre",
+      "from": "https://www.statnews.com/2026/12/12/beam-therapeutics-crispr-therapy-sickle-cell-disease",
+      "kind": "article text"
+     },
+     "teaser": "A one-time therapy from Beam Therapeutics that uses CRISPR gene editing eliminated episodes of severe pain in people with sickle cell disease in a key study.",
+     "sources": [
+      {
+       "outlet": "STAT",
+       "domain": "statnews.com",
+       "url": "https://www.statnews.com/2026/12/12/beam-therapeutics-crispr-therapy-sickle-cell-disease",
+       "title": "STAT+: Beam Therapeutics’ CRISPR therapy for sickle cell disease post strong results",
+       "published": "2026-12-12T15:00Z",
+       "quality": 0.82,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:statnews"
+       ]
+      },
+      {
+       "outlet": "STAT",
+       "domain": "statnews.com",
+       "url": "https://www.statnews.com/2026/12/12/beam-therapeutics-crispr-therapy-sickle-cell-disease",
+       "title": "Beam Therapeutics’ CRISPR therapy for sickle cell disease post strong results",
+       "published": "2026-12-12T15:03Z",
+       "quality": 0.82,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:stem:1.1"
+       ]
+      },
+      {
+       "outlet": "STAT",
+       "domain": "statnews.com",
+       "url": "https://www.statnews.com/2026/12/12/sickle-cell-beam-lymphoma-beone-myeloma-gilead-cure",
+       "title": "STAT+: At ASH, excitement over Beam’s sickle cell candidate and advances in multiple myeloma",
+       "published": "2026-12-12T22:49Z",
+       "quality": 0.82,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:statnews"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "stem-1215b24c",
+     "headline": "Escaped tiger recaptured alive in India after a week on loose",
+     "score": 2.9527,
+     "independent_sources": 1,
+     "articles": 1,
+     "first_seen": "2026-12-13T02:25Z",
+     "last_seen": "2026-12-13T02:25Z",
+     "flags": [
+      "single_source"
+     ],
+     "also_matches": [
+      "politics"
+     ],
+     "lead": {
+      "text": "- Published A Bengal tiger that escaped from a wildlife rescue centre near Chennai in southern India has been recaptured alive, officials say. Forest minister of the state of Tamil Nadu, Ranjith Kumar, confirmed on Sunday the 12-year-old male tiger, officially identified as GFD22, was healthy and ac",
+      "from": "https://www.bbc.co.uk/news/articles/c6eq4ee2e997o",
+      "kind": "article text"
+     },
+     "teaser": "The escaped tiger triggered an intensive search using elephants, armed commandos, thermal drones and even live goats.",
+     "sources": [
+      {
+       "outlet": "BBC News",
+       "domain": "bbc.co.uk",
+       "url": "https://www.bbc.co.uk/news/articles/c6eq4ee2e997o",
+       "title": "Escaped tiger recaptured alive in India after a week on loose",
+       "published": "2026-12-13T02:25Z",
+       "quality": 0.88,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:bbc_science",
+        "rss:bbc_world"
+       ],
+       "country": "United Kingdom"
+      }
+     ]
+    },
+    {
+     "id": "stem-df7fcfe0",
+     "headline": "Doppelgänger frogs reveal separate evolutionary origins",
+     "score": 2.857,
+     "independent_sources": 1,
+     "articles": 1,
+     "first_seen": "2026-12-13T00:30Z",
+     "last_seen": "2026-12-13T00:30Z",
+     "flags": [
+      "single_source"
+     ],
+     "lead": {
+      "text": "Doppelgänger frogs reveal separate evolutionary origins Get Instant Summarized Text (GIST) Genetic analysis showed that tree frogs once grouped in Oreophryne belong to two distinct genera: Oreophryne and the newly described Auparoparo. Despite looking nearly identical, the two lineages independently",
+      "from": "https://phys.org/news/2026-12-doppelgnger-frogs-reveal-evolutionary.html",
+      "kind": "article text"
+     },
+     "teaser": "Researchers at the University of Hawaiʻi at Mānoa School of Life Sciences have discovered a new genus (a taxonomic group of closely related species) of tree-dwelling frogs. The finding reveals a previously unrecognized branch of evolutionary history and shows how much biodiversity can be overlooked ",
+     "sources": [
+      {
+       "outlet": "Phys.org",
+       "domain": "phys.org",
+       "url": "https://phys.org/news/2026-12-doppelgnger-frogs-reveal-evolutionary.html",
+       "title": "Doppelgänger frogs reveal separate evolutionary origins",
+       "published": "2026-12-13T00:30Z",
+       "quality": 0.85,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:phys_org"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "politics": {
+   "label": "Politics",
+   "clusters": [
+    {
+     "id": "politics-608cfe00",
+     "headline": "IMF clears $1.2 billion for Pakistan, but keeps the warning lights on",
+     "score": 4.8537,
+     "independent_sources": 10,
+     "articles": 18,
+     "first_seen": "2026-12-12T02:30Z",
+     "last_seen": "2026-12-12T18:26Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "also_matches": [
+      "crypto",
+      "pkmoney"
+     ],
+     "lead": {
+      "text": "The International Monetary Fund has approved about $1.2 billion in disbursements to Pakistan after completing reviews of two existing lending programs, according to Reuters. But the lender paired its approval with a warning: risks to Pakistan’s economic outlook remain high. SourceSource The approved",
+      "from": "https://digg.com/world-business/ccdq7leg",
+      "kind": "article text"
+     },
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Digg",
+       "domain": "digg.com",
+       "url": "https://digg.com/world-business/ccdq7leg",
+       "title": "IMF clears $1.2 billion for Pakistan, but keeps the warning lights on",
+       "published": "2026-12-12T08:43Z",
+       "quality": 0.84,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:crypto:1.1"
+       ]
+      },
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://www.investify.pk/news/100000164966/imf-approves-1-2bn-disbursement-to-pakistan-after-programme-reviews",
+       "title": "IMF approves $1.2bn disbursement to Pakistan after programme reviews",
+       "published": "2026-12-12T02:30Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:politics:1.0",
+        "gnews:pkmoney:1.1",
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "The Business Standard",
+       "domain": "tbsnews.net",
+       "url": "https://www.tbsnews.net/world/south-asia/imf-clears-12b-pakistan-1630436",
+       "title": "IMF clears $1.2b for Pakistan",
+       "published": "2026-12-12T02:41Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:politics:1.0"
+       ]
+      },
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://www.investify.pk/news/100000164975/imf-approves-1-2bn-disbursement-for-pakistan-urges-reform-momentum-amid-high-economic-risk",
+       "title": "IMF approves $1.2bn disbursement for Pakistan, urges reform momentum amid high economic risks",
+       "published": "2026-12-12T03:45Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:politics:1.0"
+       ]
+      }
+     ],
+     "more_sources": 14
+    },
+    {
+     "id": "politics-ba1c285d",
+     "headline": "Louisiana Runoff Election Results 2026",
+     "score": 4.7235,
+     "independent_sources": 6,
+     "articles": 9,
+     "first_seen": "2026-12-12T14:24Z",
+     "last_seen": "2026-12-13T05:22Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "The New York Times",
+       "domain": "nytimes.com",
+       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQaDAyQmxXazEwa3FUeFdJVlBTUjhkZGdnY2tHVWU3dnEyZnl0c2o2aU5tMVkzSl9maTFRdndMckVtRUxMNnEtbS1wX3FMOHBfY21tdzhzZlVnYjN3UWw0dnFQYm02ckRuTkcxVkpLMGVFcWIwUG1vWFlwN2FrdG1vck1LOUxPcmh3aU9GMVhRdnNnVmlsNEt5clc4eUU",
+       "title": "Louisiana Runoff Election Results 2026",
+       "published": "2026-12-12T14:24Z",
+       "quality": 0.86,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      },
+      {
+       "outlet": "NBC News",
+       "domain": "nbcnews.com",
+       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNSzJfQkFvamUzVEZHQnlLSGRoMTRJbGRzRkVjVUdJc3NpV1NDUWRKX3p6RnVldUVPaFZzN2ZBdC1ELVRfOElYc2JWdzQtVTVMcHNqQm5SSHNUQzR2d0N3SmxVY2RPOVltXzlTZ1lQRzdlbXEyM29LVHFqXzI0ZkpIMFM1Nm9MZmp5ZEFtcUxBVU1QUVJWcEdB",
+       "title": "Louisiana House District 6 General Election Runoff 2026 Live Results",
+       "published": "2026-12-13T04:34Z",
+       "quality": 0.84,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      },
+      {
+       "outlet": "KALB | News Channel 5",
+       "domain": "kalb.com",
+       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE8tT0NPV2NhTXh3MDNmY2pSWmRNcFBaS2U3NXJFdUNJaUJKRWlucmNFLXNyUklDT19yb1FuRGpHenZ1aXFQYmhUbFVrdDlWTk1lR0RfOV9fN3d6NVVlQWJxUXJKOG9YUQ",
+       "title": "Dec. 12 Runoff Election Results",
+       "published": "2026-12-13T00:46Z",
+       "quality": 0.7,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      },
+      {
+       "outlet": "wwltv.com",
+       "domain": "wwltv.com",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQVG5oRmI2cU9JMldZbm1mc2Q2ZlhhdGFJV1ZDX21XZHA1Mmw5RlF0ME83R3BJeGUwdjdWaHUtenhfSFpSNmdPMjFMV05pZzlvTWdLUktJaHBUMjdTS0RoZVo4OVVpaWRRZTF3emFjOXJub3VfOWR6dXBLTHZsS1IwYUkzcXpYOUp5bENBMDlhSVVkaEJKRDNudE1fX0p6UGRrRjJhcm15YUtZUVhFa25kTHYyY3FsSm11bzVaVlJoSV9iaWptZW1DcEwxeTlBUQ",
+       "title": "Louisiana Dec. 12, 2026 election results",
+       "published": "2026-12-13T02:35Z",
+       "quality": 0.69,
+       "primary": false,
+       "group": 3,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      }
+     ],
+     "more_sources": 5
+    },
+    {
+     "id": "politics-603a4eb0",
+     "headline": "Republican wins Louisiana runoff for Letlow seat",
+     "score": 4.6036,
+     "independent_sources": 5,
+     "articles": 6,
+     "first_seen": "2026-12-12T20:31Z",
+     "last_seen": "2026-12-13T06:12Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "The Hill",
+       "domain": "thehill.com",
+       "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1aQ0VKeF9wbkY3dHhjQnRGQzFrS1l4SFFGeE5KYk9nQkZtcFpnTXg5cGFVbUZLUW8yQUFCV2ZfbEVGVXBKcGo4eGx3aW5scGFTVjM2VmF1WUxSdW9BNkpBeTVuRVN1MFVsLVBfZFJrbU9QbFEzQUh4eDdSV2dyQdIBgwFBVV95cUxNVklsdHpVZHJicjE5WHN6NXh5U2czNzlmdi04MGd3S2NYT3RHTVh0TzJZMURHdDdqQ1hYSXd0TFZ6eVdiY3UyUU1PVFRFWnF1UzNhS0lJd1BrMkM5OUdYNW1nQVNlM1lOZXlIdFBDZTktRHplY1VoSGIxYjV3dm5GVTZPdw",
+       "title": "Republican wins Louisiana runoff for Letlow seat",
+       "published": "2026-12-13T02:57Z",
+       "quality": 0.9,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      },
+      {
+       "outlet": "NBC News",
+       "domain": "nbcnews.com",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcVBudi1EMzZDS1dnZXY1M1RpWVFvU0JTZzN3Sy1La2VQck8wUVRPMWNoWFBNOWlkSmgxVndxX3BPVnc0ZUVidm1YNVdPTHBfdExUV0xQVGFoUWluOF9za3VhR3ktNTZsWEhqZGRfZG1DcmxneG9lYlZSb3BMb0dvNFByMUFKdTlNWk9YYldqWEIyNEZVd21QbUE0ZnlkR0FtVkpj",
+       "title": "Republicans win two House runoffs in Louisiana",
+       "published": "2026-12-13T02:53Z",
+       "quality": 0.84,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      },
+      {
+       "outlet": "The Washington Post",
+       "domain": "washingtonpost.com",
+       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPdVVOYzhLWEc3ZER1UHM0UDdHMVZFUlQ1NkUzaXdLRWhFX3RVY3pQMElydVQtVUR6aVJOZlBhVkxhbm5nZ3BCM1dUbS0tUUUtOFM1ZkVQUjRaRXhKOS1ZcU5hcEx3eC0zNm1QbHNnU3FfaGJxazRKb0FleVlGUGIwdHppZC0zbUIyUFNueXpyQmFCa1hONE5HS1dSbmJyd05rbG1LcDN0Xy1qR0FMbmhpeEl6ZVRZazNGV3F6SzRYME5YY1VBNFpDenlxdkY",
+       "title": "Republicans win two Louisiana House runoffs; Democrats keep 260-seat majority",
+       "published": "2026-12-13T06:12Z",
+       "quality": 0.82,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      },
+      {
+       "outlet": "wwltv.com",
+       "domain": "wwltv.com",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNendqZ3J6SGZsNW1UNy1BM2ZmUlR6aEFnbElqRkI5ZWdPUkpNaDZwdVc3M0pJbEZGS0pyZWJzN25SQkVNY3k4dHVyQnphbjctVzk3aU9IejZ6SWJiamQ1MzRIc0swNmlrSWJjMEZxSGhkUTZmWjZHTGloMzhlbXhONDFZVi1ESWRLTFRkRXJTZmhkTU1WRk43NlBDNHFKYTg4bXdwSGxVNHA2R0lKVkU0ZUJUR0s5ZFFlMDE4YTh1N3luU0ZPQjBESGF3",
+       "title": "Louisiana U.S. House election results",
+       "published": "2026-12-12T20:31Z",
+       "quality": 0.69,
+       "primary": false,
+       "group": 3,
+       "via": [
+        "gnews:politics:2.0"
+       ]
+      }
+     ],
+     "more_sources": 2
+    },
+    {
+     "id": "politics-7393a13a",
+     "headline": "Huge blast at Serbian explosives factory kills at least 11 and injures over 1,700",
+     "score": 4.32,
+     "independent_sources": 3,
+     "articles": 5,
+     "first_seen": "2026-12-12T07:45Z",
+     "last_seen": "2026-12-13T06:34Z",
+     "flags": [
+      "multi_country",
+      "syndicated_copies_merged"
+     ],
+     "also_matches": [
+      "crypto"
+     ],
+     "lead": {
+      "text": "Huge blast at Serbian explosives factory kills at least 11 and injures over 1,700 BELGRADE, Serbia — A series of powerful blasts at an explosives factory in Serbia early on Saturday killed at least 11 people and injured more than 1,700, ripping through houses and forcing evacuations, officials said.",
+      "from": "https://www.npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
+      "kind": "article text"
+     },
+     "teaser": "A massive explosion at an explosives factory near Serbia's capital has caused fatalities, injured more than 1,700, damaged houses and forced evacuations.",
+     "sources": [
+      {
+       "outlet": "NPR",
+       "domain": "npr.org",
+       "url": "https://www.npr.org/2026/12/12/g-s1-159042/a-huge-blast-at-a-serbian-explosives-factory-causes-fatalities-and-injures-hundreds",
+       "title": "Huge blast at Serbian explosives factory kills at least 11 and injures over 1,700",
+       "published": "2026-12-12T09:18Z",
+       "quality": 0.93,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:npr_world"
+       ],
+       "country": "United States"
+      },
+      {
+       "outlet": "NPR",
+       "domain": "npr.org",
+       "url": "https://www.npr.org/2026/12/12/nx-s1-6076858/massive-explosion-rips-through-serbian-sky-early-saturday-morning",
+       "title": "Massive explosion rips through Serbian sky early Saturday morning",
+       "published": "2026-12-12T23:15Z",
+       "quality": 0.93,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:npr_world"
+       ],
+       "country": "United States"
+      },
+      {
+       "outlet": "BBC News",
+       "domain": "bbc.co.uk",
+       "url": "https://www.bbc.co.uk/news/videos/cwj3k6vd008jo",
+       "title": "'Almost apocalyptic scenes': BBC reporter at the scene of Serbian blast",
+       "published": "2026-12-12T17:59Z",
+       "quality": 0.88,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "rss:bbc_world"
+       ],
+       "country": "United Kingdom"
+      },
+      {
+       "outlet": "BBC News",
+       "domain": "bbc.co.uk",
+       "url": "https://www.bbc.co.uk/news/articles/c6jrevxpgnrgo",
+       "title": "What we know about the deadly Serbia factory blast",
+       "published": "2026-12-13T06:34Z",
+       "quality": 0.88,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "rss:bbc_world"
+       ],
+       "country": "United Kingdom"
+      }
+     ],
+     "more_sources": 1
+    }
+   ]
+  },
+  "crypto": {
+   "label": "Crypto",
+   "clusters": [
+    {
+     "id": "crypto-97312e99",
+     "headline": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
+     "score": 4.1794,
+     "independent_sources": 4,
+     "articles": 4,
+     "first_seen": "2026-12-12T05:49Z",
+     "last_seen": "2026-12-13T07:34Z",
+     "flags": [],
+     "lead": null,
+     "teaser": "Bitcoin and Hyperliquid funds were the only two of 15 categories to post weekly inflows, and U.S. spot crypto ETFs took in about $493.3 million combined.",
+     "sources": [
+      {
+       "outlet": "The Block",
+       "domain": "theblock.co",
+       "url": "https://www.theblock.co/news/markets/2026-12-12-bitcoin-etfs-snap-six-week-outflow-streak-with-571-million-weekly-inflow-despite-friday-losses-455042",
+       "title": "Bitcoin ETFs snap six-week outflow streak with $571 million weekly inflow, despite Friday losses",
+       "published": "2026-12-12T19:01Z",
+       "quality": 0.75,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:theblock"
+       ]
+      },
+      {
+       "outlet": "bloomingbit",
+       "domain": "bloomingbit.io",
+       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE8wNkkybkxlb0Ewd1R5Y0VzV1lvWVdiVzAzTmFwM3cxSnZQd3BkNlUtZ2ViMDl2dWFuWnZVM1JtTnNzWXc3cXBuN3hRMGdSTWphNlJLYw",
+       "title": "US Spot Ethereum ETFs See $3 Million in Net Outflows",
+       "published": "2026-12-12T05:49Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "KuCoin",
+       "domain": "kucoin.com",
+       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNZ3lSZDdoNWx1QTlCMUlNMmpNQXFQMVB1a1podGhoSFZTNURYc2RzM05TUzZpQzlsZTRGQkFjcWFaTmh2QVRDb1NQeWJsem11OGQ5X1JiaXFveHFUWTQ5dW5OdnNncHJFbVhNeGFQekp4b1hTU2xLemh0cVZIV3d5S2h1ZmcyNFVuUk5TUjNlbS0",
+       "title": "US Spot Bitcoin ETFs Record $197.2M Outflows on Friday",
+       "published": "2026-12-13T06:42Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "Pluang",
+       "domain": "pluang.com",
+       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNcF9RZEw2V0lxbS1HbEhjemtnczJPT013RzhCYy1wenZVSkw3cGJQOUdtaE5PRm40dFUtcDlPQXJRdk94bVVjNWl5eXNNa3ZVUUE4MTh2Uk8xTmowN21MWmc1ZElEay02TTZ3ODMwcWlhUDBPNVZMTHREeHRpN190Vkc2VTNYV2E3VGYyS19tU09FN1lYeUJyQU8zdG1LYWoz",
+       "title": "Bitcoin ETFs recorded $571 million in weekly in...",
+       "published": "2026-12-13T07:34Z",
+       "quality": null,
+       "primary": false,
+       "group": 3,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "crypto-63196f6f",
+     "headline": "Why one day lasts 72 hours for the new 3x Bitcoin ETF",
+     "score": 3.8602,
+     "independent_sources": 4,
+     "articles": 5,
+     "first_seen": "2026-12-12T16:00Z",
+     "last_seen": "2026-12-13T07:45Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "CryptoSlate",
+       "domain": "cryptoslate.com",
+       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOU0l4ZkoxVllxc3dKcDJtS1FVWDV4T1FsekNEYmZzalNsM3pHNjdORUctWUJMdk5wQncteGNreWNhdDYwZzN5VFJZWmNGNVVNTVVSbTdHbndmUnR2d1h2NEd3clhGejNzbnVMMS1nbXBOeGxTN1VtOTFHNjZ5QVpCVkRXeXo",
+       "title": "Why one day lasts 72 hours for the new 3x Bitcoin ETF",
+       "published": "2026-12-12T16:00Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "PrimeXBT",
+       "domain": "primexbt.com",
+       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQSmxWQUlLY1hCWlhPNnRURDIxQmprNGJRd3dVTkgyX0RNS2QzbFR3Wk16dTk2Rjd6SWQwUW1HR2NUOHF4YVZzVHp0S01TazlLVHdjblN4S0xFM0NwM3JTSTNhUGxvRWtXU0lUWU9PUERVcFZwakdlc2NCVjBZV1NhcWlJemtSUjRTbFp3eQ",
+       "title": "3x Bitcoin ETF BITH counts the 72-hour weekend as one day",
+       "published": "2026-12-12T17:02Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "Pluang",
+       "domain": "pluang.com",
+       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNSEluZ0xDajl4U3B0Y21WZFVuc1NQSk13ckczZlA0ZXRHemdjdk9aX0JfWm5lYWZEYWRvRTZWYVhCZ1V0NGdpWWNJMHdoMzRXSlU1SERMMmZYWkFidWZSUzlZeEhWaDRvSHB4SFpYWUVXcVZUWmNSNDRhM2lKV3Q3RWFSOGdjY3djaHc",
+       "title": "Goldman withdraws its Bitcoin income ETF propos...",
+       "published": "2026-12-12T18:33Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "Pluang",
+       "domain": "pluang.com",
+       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZ01fTmE4OGVtZFJaeTU2aWxEdExvdUVNUjZpOHRucEIydjRvOHZjN0tTYTNnT2luUnZPWHNHby16RmxBWUZQbWZIYjQ3cW5pbEdwRXNKS2FrbzJma25pdWJkOHJGSGVfRDdQUFV2NGdMYTBNYnlJOFhvT0k3UU80elRB",
+       "title": "Bitcoin ETF outflows are narrowing, suggesting selling pressure may ease, but no return of capital is confirmed.",
+       "published": "2026-12-13T07:04Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      }
+     ],
+     "more_sources": 1
+    },
+    {
+     "id": "crypto-ea6dae88",
+     "headline": "Goldman Sachs Scraps Bitcoin Income ETF After NEOS Investments Deal",
+     "score": 2.9907,
+     "independent_sources": 2,
+     "articles": 2,
+     "first_seen": "2026-12-12T03:12Z",
+     "last_seen": "2026-12-13T03:19Z",
+     "flags": [],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Cryptonews.net",
+       "domain": "cryptonews.net",
+       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5UT0xHUUdKTmtQQjN1Z3hSWEZjY3AxNkRLUmc5RnhjR2hLbkppbjM5VXlid2tPMVlqaURpNXlGSlF1SGRuc3UyMXJpOHBYekg1Vy00bHFDV2k",
+       "title": "Goldman Sachs Scraps Bitcoin Income ETF After NEOS Investments Deal",
+       "published": "2026-12-12T03:12Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "Simply Wall St",
+       "domain": "simplywall.st",
+       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPcGE5blQwcHgwdURxOUR0QU43OVgwVjdFaGZUem5ESXFyclNHWmI3NVhoYU1Xbm9nV3pFRnNQckQ5S2dkS25Yb0RjX1BQX2syNVdNQ2dBUGd4VjhhRGY1NEhaOHRQeUJ1SDhMZlBwLWxUcmtGeGRYbThPSkRfQ01VMVIxNnEzaE1YUkdpb0tNWnVQR3RXZFFlSHdHb3FwUnh5ZnNndk5LUG5NbnFkcHd6Y3VDakxSVG01REtGWU5rdjV5ZXRMcTlNa3NyQXRhRGJGUk1fdjVud1YybWtCdkc2akZ30gHnAUFVX3lxTE9vdnBJdkxVMVJvMnBnRkNMQ2VENmdrd25RZTBSSjFWYXZpRVBjbGlCVzNoTmZzTXgzb1dpX3RfVTJaSnd4SS1jX0FwemlOQkNMRFNoTkx4Si1PNnlvUzdRbHV0QWc3a1BvQlFoX0hxQ3FFRzJIZ1kzUXZibmlGbVBLZkQxUE55c0UtM19haHdmT1lRNUVSb2VOWUYzV2ROcDhybDZOZHdrcnpaVlZaeERLM09XeVNWdGp2cjFXdHpEMUhDTENoVFJFbWZRN0Q3Q2VDeTdBVTJ2dE1ibmhQcHRrRDAwSlRiZw",
+       "title": "Goldman Sachs (GS) Shelves Bitcoin ETF After $2.25 Billion Acquisition",
+       "published": "2026-12-13T03:19Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "crypto-844e5cf0",
+     "headline": "Ethereum (ETH): BlackRock Ethereum ETF Draws $242.7M in 5 Straight Days",
+     "score": 2.9275,
+     "independent_sources": 2,
+     "articles": 2,
+     "first_seen": "2026-12-12T21:39Z",
+     "last_seen": "2026-12-13T00:44Z",
+     "flags": [],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Cryptonews.net",
+       "domain": "cryptonews.net",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE8xVU9aM1JwMGtwME94S0RkTXJ3UVZ2alUwWklLOGl0bVNLdXRsU0UyM0JDOFFsM0tva1AxdTJjcTJVWHhsdU96Sm54MEZSR05kOGJhYkFQV0s4UQ",
+       "title": "Ethereum (ETH): BlackRock Ethereum ETF Draws $242.7M in 5 Straight Days",
+       "published": "2026-12-12T21:39Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      },
+      {
+       "outlet": "Pluang",
+       "domain": "pluang.com",
+       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPRkR3RkhVa3VXMjZuU1J4cVhlQWdCQ0VfQUtjUmZXYlh5YnNPMTdqZDY4ekhDLWRtRWJuNGQybEZWWkJ5aG9Cc1RjU0tsTmt2aUZKYldmTFJQNWgzWllyZ2J3RFg1SWx0bTBuUlptbmNmZVA3dHFVbVBWWnA4Q2ZoeUlwNXpRRnNLZGc",
+       "title": "BlackRock’s Ethereum ETF drew $242.7 million, b...",
+       "published": "2026-12-13T00:44Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:crypto:1.0"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "pkmoney": {
+   "label": "Pakistan money",
+   "clusters": [
+    {
+     "id": "pkmoney-f5de57d0",
+     "headline": "Petrol and Diesel Prices Reduced Across Pakistan",
+     "score": 3.479,
+     "independent_sources": 4,
+     "articles": 5,
+     "first_seen": "2026-12-12T05:37Z",
+     "last_seen": "2026-12-12T13:40Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "247news.com.pk",
+       "domain": "247news.com.pk",
+       "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTFBiRWc0M05ndHdwbXNfQkYwcEV5LVVJdlhfaXE0WUJPQlF3NVFWRHBvOURGWmk4SGU0YnVEVmlzVGRuZk1DYmc",
+       "title": "Petrol and Diesel Prices Reduced Across Pakistan",
+       "published": "2026-12-12T05:37Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "MM News",
+       "domain": "mmnews.tv",
+       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxON0wzRTctd1hxNUR6UEstckJZQXRaZERnVWxjcTlqVksxbEc3MDl2OXd4MWRsQzRsbWdGTFptLWs1cjJMYzc4d2NiMnlJYjNXUjdsUVFtM2t4WVA5SGJsckc5dzRlQXpOQU0tOXcwNVFlSEMzcTFNRFRwbXk5Sks3T1FYYjQxWFUzdllJeWRoQUxiV3JZYWdQZlY2NFdYYXBK",
+       "title": "Petrol and Diesel Prices Reduced in Pakistan: Check New Rates and Effective Dates",
+       "published": "2026-12-12T07:57Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "Traders Union",
+       "domain": "tradersunion.com",
+       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQRTFmLXNzVHFsUU9RUmMtT1JGUjFONjRESWUtdVU1R3c4ZGJFM2NrZW5nczJtdFdFVmNETHNtckVZQW01OEQxRk1Iel85YktIWWZPTEVxRXN4R3RZRWU0bzZBUmtfSklSYjFlM18zRnF2bDE3RUJHdHJsLUxOQVhXRFpSU0tTSS1LYUFsQ00tSUpGYzg",
+       "title": "Pakistan cuts petrol and diesel prices",
+       "published": "2026-12-12T09:11Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "Pkrevenue.com",
+       "domain": "pkrevenue.com",
+       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE90dnFrRVE4eVdCaVpUWUpYS0NvT3BiREE4NjZUc2NXNUFxM191MDRJcDk2eDB0SnNtclQwczVOS2dWc1NTakoxaldfcHlyazg3alJiT0JiN1FxaE1TLUsyVWJMYnpoVmswYWs2elVrWUl1LTlZbmd1VA",
+       "title": "Pakistan reduces petrol and diesel prices until December 14, 2026",
+       "published": "2026-12-12T09:52Z",
+       "quality": null,
+       "primary": false,
+       "group": 3,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      }
+     ],
+     "more_sources": 1
+    },
+    {
+     "id": "pkmoney-572b173c",
+     "headline": "Latest Gold Prices in Pakistan- 12 December 2026",
+     "score": 3.4424,
+     "independent_sources": 3,
+     "articles": 7,
+     "first_seen": "2026-12-12T04:58Z",
+     "last_seen": "2026-12-13T04:40Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Daily Ausaf",
+       "domain": "dailyausaf.com",
+       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPTlVSUzdWLWlIX01Kd1N0YjNwYWVIdGxaX0Z1dmZFblVJSFd6Qzlqcm9HUnJEQnRBRkVyZkstakF4V1E4WlVLVnN2MWlLaWMwUmh0c0lYLWRIR0phaEI0d0JMaFVCVElDWWY4MHVCdHlvcFlydVNzcWF1NnppNmRnNkdRQkdxMXRXMGR6OU1QWFlQRjTSAZMBQVVfeXFMT05VUlM3Vi1pSF9NSndTdGIzcGFlSHRsWl9GdXZmRW5VSUhXekM5anJvR1JyREJ0QUZFcmZLLWpBeFdROFpVS1ZzdjFpS2ljMFJodHNJWC1kSEdKYWhCNHdCTGhVQlRJQ1lmODB1QnR5b3BZcnVTc3FhdTZ6aTZkZzZHUUJHcTF0VzBkejlNUFhZUEY0",
+       "title": "Latest Gold Prices in Pakistan- 12 December 2026",
+       "published": "2026-12-12T04:58Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORkZvb1Axazk2ZUxBbUhxVXo3bkxTeDdNNkk0SFE4dHoxQVJ3WHFXdjhlNW5UdnFzbnZRQ2dQTF9hOXZ5QkgwOEF4TlZNUG1QbzZMczFNbl9PY2FQajJfYTBSWGF1N3lDQXpGUUVNNU92TDZud1R5YTl3NVRLT2JicnlNY2pVM1BkTXpBZ2YxekNwdw",
+       "title": "Gold price gains Rs6,400 per tola in Pakistan",
+       "published": "2026-12-12T10:32Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:pkmoney:1.1"
+       ]
+      },
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPRmd1OHFoWXJFTkhpbTlBazZXM2NxM2Q3WVlCNV9ac211bHkwMGZQcUtmVUdtNUREVU5ZRy13TXFuR0dPZ2h1emRaMmw3eDNHRXhpQTRKYlBYMzcxZTJPd2hXZHlrX0tUUTJiQVRWQmJjRHlpMkhDWFVIbW45SUlDMVVRbnMwRDVmMjZmZmdQRFNxREp6WTFIR3lIaHdUZFFKQ2l5RkZxclhtdjhybFRZ",
+       "title": "Gold rate in Pakistan today, Saturday 12 December: Rs395,536 per tola",
+       "published": "2026-12-12T11:00Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:pkmoney:1.1",
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "Bol News",
+       "domain": "bolnews.com",
+       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMGlFYmxsUGpxNU45VG44cXNuTXhOSERmbXZWVE5ZSHpQX0pVQmI1cEtsNkZKTld4VG5JWlVjVURjVkxKVFM2SDFlY2ZpT19ZdDA3N2JiaWtWT3FUNWc1Vm1sZXdLS1lLUk5PUzZrTEptMzFiUWpLMXF2VGhOMVg0ZUNwNGpuNDZwS09vLXRoa04yUUU",
+       "title": "Gold and silver prices record major declines in Pakistan",
+       "published": "2026-12-12T13:40Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      }
+     ],
+     "more_sources": 3
+    },
+    {
+     "id": "pkmoney-e796af48",
+     "headline": "CDWP clears Rs268.1bn worth of development schemes",
+     "score": 3.2756,
+     "independent_sources": 2,
+     "articles": 3,
+     "first_seen": "2026-12-12T16:06Z",
+     "last_seen": "2026-12-12T16:51Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "also_matches": [
+      "politics"
+     ],
+     "lead": {
+      "text": "ISLAMABAD: The Central Development Working Party (CDWP) cleared 20 development projects worth Rs268.1 billion, including a Rs69.9bn agriculture scheme for Khyber Pakhtunkhwa and two road rehabilitation projects worth Rs3.1bn covering union councils in rural Islamabad. A major chunk of the directly a",
+      "from": "https://www.dawn.com/news/2050784/cdwp-clears-rs2681bn-worth-of-development-schemes",
+      "kind": "article text"
+     },
+     "teaser": "ISLAMABAD: The Central Development Working Party (CDWP) cleared 20 development projects worth Rs268.1 billion, including a Rs69.9bn agriculture scheme for Khyber Pakhtunkhwa and two road rehabilitation projects worth Rs3.1bn covering union councils in rural Islamabad. A major chunk of the directly a",
+     "sources": [
+      {
+       "outlet": "Dawn",
+       "domain": "dawn.com",
+       "url": "https://www.dawn.com/news/2050784/cdwp-clears-rs2681bn-worth-of-development-schemes",
+       "title": "CDWP clears Rs268.1bn worth of development schemes",
+       "published": "2026-12-12T16:51Z",
+       "quality": 0.83,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "rss:dawn_pakistan",
+        "rss:dawn_business"
+       ],
+       "country": "Pakistan"
+      },
+      {
+       "outlet": "The Express Tribune",
+       "domain": "tribune.com.pk",
+       "url": "https://tribune.com.pk/story/2645267/cdwp-clears-rs268b-development-projects",
+       "title": "CDWP clears Rs268b development projects",
+       "published": "2026-12-12T16:06Z",
+       "quality": 0.75,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "rss:tribune_business"
+       ],
+       "country": "Pakistan"
+      },
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPT3BHQ2xJT2VxbEJEeldVQ2dJZ3MtaXkzN2ptejMtTktSUXV4WThSaXlUdlVKYU00T1VZckVUTHpIQnhhMmZSM1RkVTNOOVFTY2JGYlA5emVDa25uaTVKdzdQUmpwSEo0cXJQd3JRNWNybW16QkRXcTNHWTI0SmpDYmdidmc4UmNqYlBZUWg3WF9vVW1vdVN3NQ",
+       "title": "CDWP clears Rs268.1bn worth of development schemes",
+       "published": "2026-12-12T16:51Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:pkmoney:1.1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "pkmoney-99cc69c7",
+     "headline": "Petrol down Rs2 to Rs313, diesel down Rs4 to Rs328",
+     "score": 3.2317,
+     "independent_sources": 3,
+     "articles": 5,
+     "first_seen": "2026-12-12T02:24Z",
+     "last_seen": "2026-12-12T19:00Z",
+     "flags": [
+      "syndicated_copies_merged"
+     ],
+     "lead": null,
+     "teaser": "",
+     "sources": [
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQMUdzM1Rza0w4alVwc2M1WjBMT2FtN3RqUmIwR0gzSEc4MEFWV0JDZHg1V1M0c3RkUGVIOHBWYzlQQndMYmt1QzR6dFpKTGc5ajdLS2VHSWZEdGhHLTA5RlB3dHo2a3ZXdW5NdmNfbDRRRXNxbGNubXZwc1plUjBndHl3OEN4UEIxLVBzRkVnRVVyMm45NTR3",
+       "title": "Petrol down Rs2 to Rs313, diesel down Rs4 to Rs328",
+       "published": "2026-12-12T02:24Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:pkmoney:1.1",
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "Investify",
+       "domain": "investify.pk",
+       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOS1pfWEZyaHV6akU5Ry15Q2JjcmpNaDQ3c1k1WS1hWkhZa2RkYWd1YzE2M0dEQndQNDdfMU9EdTRyV1FsLU0zNUxQUzdRRXdGT1E1M3VFa1JuOUNkWUZyUmZHaHUxaDFEbnVMNXZwcHlJVVZUcmlLcGN4OEpXZS1mMDFTcFdKV0hCWW1hdnc5V3RMeEh0QjBreTRWZ0ZyenlGbDVJUmZwV1IzSENtZkdiamd5UQ",
+       "title": "Govt lowers petrol rate by Rs2 per litre, diesel price by Rs4 per litre",
+       "published": "2026-12-12T02:29Z",
+       "quality": null,
+       "primary": false,
+       "group": 0,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "The News Pakistan",
+       "domain": "thenews.pk",
+       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBoMVpZUFdtRnVHVEl2eGZzOUpTcVhQR1pQLTUwLTl2SHd3aDdqWUNxSW1WQ0d4cVl0VF9fdG4xZDJncHQ4cWl2eUN3V2NFTDFIRHl1djItZGExUlNKLV9EaGNxMXA4Qk5Va3FoWERjS0tuS2QxenNVVm5R",
+       "title": "Diesel gets Rs4 cut, petrol cheaper by Rs2 per litre",
+       "published": "2026-12-12T03:00Z",
+       "quality": null,
+       "primary": false,
+       "group": 1,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      },
+      {
+       "outlet": "Daily Pakistan",
+       "domain": "dailypakistan.com.pk",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONWVVNUNaNDNXS29PV0NDNWJHa0FVUGdSMDNDbUFFQWozbkdsemd0V0IzWFdiSUxUVXI5MklXV0RsSzdoNU5IbUE5X0Izcm9tZkJZUGUxZENWeW9DbHFPVkliNTRiX20xNFVDNEFZY2lWYWp2eTAybjRSc2VOMzdxd2lrNTRkYjFjNUJDczE3dElucl91UklOZ2VmTDZRM1NWdDllVUZXUkVsLTlOb1FmRUFLUW5QaGJPMk05Rm0xUlU",
+       "title": "Jet Fuel Price slashed by Rs21 Per Litre in Pakistan after Petrol, Diesel relief",
+       "published": "2026-12-12T10:07Z",
+       "quality": null,
+       "primary": false,
+       "group": 2,
+       "via": [
+        "gnews:pkmoney:1.2"
+       ]
+      }
+     ],
+     "more_sources": 1
+    }
+   ]
+  }
+ },
+ "stats": {
+  "fetched": 4105,
+  "kept": 722,
+  "unique": 676,
+  "clusters": 484,
+  "dropped": {
+   "outside_window": 3312,
+   "off_section": 59,
+   "low_quality": 2,
+   "excluded_topic": 10
+  },
+  "embedding": "model2vec@0.72",
+  "inputs_ok": 40,
+  "inputs_failed": [],
+  "inputs_skipped": [
+   "guardian:politics:4.0"
+  ]
+ }
+}
