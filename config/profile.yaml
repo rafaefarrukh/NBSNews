@@ -9,6 +9,7 @@
 #   cisa_kev: {} | arch_tracker: {watch: [...]} | arxiv: {queries: [...]} | biorxiv: {...}
 #   hackernews: {min_points: N} | github_search: {min_stars: N}
 # include_any: keywords an article from a *broad* feed must match to enter the section.
+# require_any: keywords *every* article of the section must match (keyword searches drift).
 # exclude: drops matching articles. Plain words match whole words; /regex/ for patterns.
 
 timezone: Asia/Karachi
@@ -34,7 +35,7 @@ embedding:
     "federal reserve": fed
 
 output:
-  max_bytes: 60000                # keep candidates files small enough for one cheap read
+  max_bytes: 80000                # about 20k tokens: one cheap read for the Claude task
   keep_days: 60
 
 briefs:
@@ -47,7 +48,8 @@ briefs:
     exclude: [cricket, football, "Premier League", "World Cup", Olympics, NBA, NFL, tennis,
               celebrity, Bollywood, Hollywood, "box office", Netflix, "TV series", "video game", gaming,
               Grammy, Oscars, "music video", horoscope, "fashion week",
-              ransomware, malware, "zero-day", CVE, "data breach", phishing]
+              ransomware, malware, "zero-day", CVE, "data breach", phishing,
+              "/Stock Price, News, Quote/", "/\\bQuote (&|and) History\\b/"]
     sections:
       ai:
         label: AI
@@ -125,6 +127,7 @@ briefs:
     lookback_hours: 30
     max_clusters_per_section: 10
     min_quality: 0.35
+    exclude: ["/Stock Price, News, Quote/", "/\\bQuote (&|and) History\\b/"]
     # Anything matching these gets the "watchlist" flag and a ranking bonus: Rafae's software list.
     watch_terms: [EndeavourOS, "Arch Linux", "Linux kernel", OpenSSH, sudo, systemd, glibc, "Windows 11",
                   Dell, "Intel CPU", NVIDIA, Xiaomi, HyperOS, Android, Chrome, Chromium, Firefox, "VS Code",
@@ -150,6 +153,15 @@ briefs:
           - rss: [arch_advisories]
       news:
         label: Security news
+        # Google News keyword searches return feature launches and stock-quote pages; keep security only.
+        require_any: [vulnerability, vulnerabilities, exploit, exploited, breach, breached, hack, hacked, hacker,
+                      hackers, ransomware, malware, spyware, phishing, scam, scams, fraud, CVE, patch, patches,
+                      "zero-day", backdoor, botnet, credential, credentials, password, passwords, leak, leaked,
+                      attack, attacks, cyberattack, security, cybersecurity, encryption, cryptography,
+                      "post-quantum", advisory, compromised, stolen]
+        # individual-victim crime reports ("man loses Rs 11 lakh") are local news, not threat intelligence
+        exclude: ["/\\b(man|woman|resident|elderly|pensioner|\\d+-year-old)\\b.{0,60}\\b(loses|lost|duped|cheated|defrauded)\\b/",
+                  "/\\b(loses|lost|duped of)\\s+(Rs\\.?|₹|INR)\\s?\\d/", "/\\bagainst (an? )?\\d+-year-old\\b/"]
         inputs:
           - rss: [bleepingcomputer, therecord, krebs, thehackernews, securityweek, cisa_advisories]
           - google_news:

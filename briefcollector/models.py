@@ -40,6 +40,8 @@ class Cluster:
     score: float = 0.0
     flags: list[str] = field(default_factory=list)
     watch_hits: list[str] = field(default_factory=list)
+    rated: int = 0                # independent groups led by a rated (quality >= 0.6), trusted or primary outlet
+    weighted: float = 0.0         # rated + 0.5 * other independent groups; aggregators count 0
 
     @property
     def independent(self) -> int:

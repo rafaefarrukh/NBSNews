@@ -23,6 +23,7 @@ class Section:
     label: str
     inputs: list[InputSpec]
     include_any: list[re.Pattern] = field(default_factory=list)  # applied to articles from broad feeds
+    require_any: list[re.Pattern] = field(default_factory=list)  # applied to every article of the section
     exclude: list[re.Pattern] = field(default_factory=list)
     min_independent: int = 1
     max_clusters: int = 8
@@ -61,6 +62,10 @@ class SourcePolicy:
     primary: set[str]
     owner_of: dict[str, str]         # domain -> canonical owner domain
     names: dict[str, str]            # domain -> outlet display name
+    aggregators: set[str] = field(default_factory=set)  # repost others' reporting: never an independent source
+
+    def is_aggregator(self, domain: str) -> bool:
+        return any(domain == d or domain.endswith("." + d) for d in self.aggregators)
 
     def owner(self, domain: str) -> str:
         return self.owner_of.get(domain, domain)
@@ -119,6 +124,7 @@ def load(root: Path | str = ROOT) -> Settings:
             sections[skey] = Section(
                 key=skey, label=s.get("label", skey), inputs=_inputs(s.get("inputs")),
                 include_any=_patterns(s.get("include_any")), exclude=_patterns(s.get("exclude")),
+                require_any=_patterns(s.get("require_any")),
                 min_independent=int(s.get("min_independent", 1)),
                 max_clusters=int(s.get("max_clusters", mcs)),
                 allow_undated=bool(s.get("allow_undated", False)),
@@ -146,6 +152,7 @@ def load(root: Path | str = ROOT) -> Settings:
         primary=set(src.get("primary") or []),
         owner_of=owner_of,
         names=src.get("names") or {},
+        aggregators={e["domain"] if isinstance(e, dict) else e for e in src.get("aggregators") or []},
     )
     # unknown feed ids referenced in the profile are a config error
     for b in briefs.values():

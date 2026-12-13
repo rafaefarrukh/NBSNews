@@ -20,6 +20,20 @@ allow:
   - {domain: thehackernews.com, quality: 0.7, reason: "Security news; not in rating set", added: 2026-12-13}
   - {domain: krebsonsecurity.com, quality: 0.85, reason: "Investigative security journalism", added: 2026-12-13}
 
+# Aggregators: they repost other outlets' reporting (often with a high rating of their own), so
+# they never count as an independent source. Their links still appear in a story's source list.
+aggregators:
+  - {domain: digg.com, reason: "Link aggregator", added: 2026-12-13}
+  - {domain: tradingview.com, reason: "Reposts wire and partner news", added: 2026-12-13}
+  - {domain: marketscreener.com, reason: "Reposts wire and partner news", added: 2026-12-13}
+  - {domain: yahoo.com, reason: "Mostly syndicated partner content", added: 2026-12-13}
+  - {domain: msn.com, reason: "Syndicated partner content", added: 2026-12-13}
+  - {domain: flipboard.com, reason: "Link aggregator", added: 2026-12-13}
+  - {domain: newsbreak.com, reason: "Link aggregator", added: 2026-12-13}
+  - {domain: biztoc.com, reason: "Link aggregator", added: 2026-12-13}
+  - {domain: headtopics.com, reason: "Link aggregator", added: 2026-12-13}
+  - {domain: newsnow.co.uk, reason: "Link aggregator", added: 2026-12-13}
+
 # Explicit scores (override the rating set).
 quality:
   bbc.co.uk: 0.88   # rating set gives bbc.com 0.88 and bbc.co.uk 0.72; same newsroom

@@ -33,6 +33,9 @@ def apply(arts: list[Article], brief: Brief, policy: SourcePolicy, quality: Qual
         if a.broad and sec.include_any and not any(p.search(text) for p in sec.include_any):
             dropped["off_section"] += 1
             continue
+        if sec.require_any and not any(p.search(text) for p in sec.require_any):
+            dropped["off_section"] += 1
+            continue
         a.quality = quality.score(a.domain)
         a.primary = a.primary or quality.is_primary(a.domain)
         if a.quality is not None and a.quality < brief.min_quality and not a.primary:

@@ -5,7 +5,7 @@ The news has already been collected, filtered and grouped into stories by his co
 STEP 1. READ THE CANDIDATES
 Run in the shell:
 curl -sSfL https://raw.githubusercontent.com/rafaefarrukh/NBSNews/main/candidates/news/latest.json -o /tmp/news.json
-Read /tmp/news.json. It has: date, generated_at, metrics, and sections (ai, stem, politics, crypto, pkmoney), each with clusters. A cluster is one story: headline, independent_sources (outlets that reported it independently; syndicated copies and shared newsrooms already merged), flags, lead (article text or feed summary), teaser, and sources (outlet, domain, url, title, published, quality 0 to 1 or null, primary).
+Read /tmp/news.json. It has: date, generated_at, metrics, and sections (ai, stem, politics, crypto, pkmoney), each with clusters. A cluster is one story: headline, independent_sources (outlets that reported it independently; syndicated copies, shared newsrooms and aggregators already handled), rated_sources (how many of those are rated or trusted outlets), flags, lead (article text or feed summary), teaser (only when it adds to the lead), and sources (outlet, domain, url, title, published, quality 0 to 1 or null; primary, aggregator and copy_group appear only when they apply). Sources with the same copy_group carry the same text.
 
 If the download fails, or health is "failed", or generated_at is more than 8 hours old, or date is not today's date in Asia/Karachi, use FALLBACK below instead and say so in the notification.
 

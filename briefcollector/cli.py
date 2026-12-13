@@ -5,6 +5,7 @@
   python -m briefcollector explain news             # show the concrete calls the profile expands to
   python -m briefcollector check-feeds              # fetch every feed in config/feeds.yaml once
   python -m briefcollector prune                    # delete dated candidate files older than keep_days
+  python -m briefcollector replay news              # re-cluster and re-rank the last run's saved articles
 """
 from __future__ import annotations
 
@@ -34,6 +35,12 @@ def main(argv=None) -> int:
     e = sub.add_parser("explain")
     e.add_argument("brief")
     sub.add_parser("check-feeds")
+    rp = sub.add_parser("replay")
+    rp.add_argument("brief")
+    rp.add_argument("--file", help="saved articles (default state/replay/<brief>.json.gz)")
+    rp.add_argument("--no-model", action="store_true", help="use TF-IDF instead of model2vec")
+    rp.add_argument("--out", default="/tmp/briefcollector-replay")
+    rp.add_argument("--show", type=int, default=6, help="sources to print per story")
     p = sub.add_parser("prune")
     p.add_argument("--out", default="candidates")
     a = ap.parse_args(argv)
@@ -81,6 +88,25 @@ def main(argv=None) -> int:
                 bad += 1
                 print(f"FAIL {fid:24s} {ex}")
         return 1 if bad else 0
+
+    if a.cmd == "replay":
+        from . import replay
+        from .rank import select
+        from .runner import cluster_and_score
+        settings = config.load()
+        brief = settings.briefs[a.brief]
+        now, arts = replay.load(Path(a.file or f"state/replay/{a.brief}.json.gz"))
+        clusters, backend = cluster_and_score(settings, a.brief, arts, now, use_model=not a.no_model)
+        selected = select(clusters, brief)
+        print(f"{len(arts)} articles -> {len(clusters)} clusters ({backend})")
+        for k, cl in selected.items():
+            print(f"\n== {brief.sections[k].label}")
+            for c in cl:
+                print(f"  [{c.score:.2f}] {c.rated} rated / {c.weighted:g} weighted / {len(c.articles)} articles  "
+                      f"{c.articles[0].title[:90]}")
+                for x in c.articles[1:a.show]:
+                    print(f"        - {x.outlet[:22]:22s} {x.title[:80]}")
+        return 0
 
     if a.cmd == "prune":
         settings = config.load()

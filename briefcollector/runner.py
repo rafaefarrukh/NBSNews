@@ -8,7 +8,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from . import metrics as metrics_mod
-from . import output
+from . import output, replay
 from .adapters import Context, registry
 from .adapters.guardian import Skipped
 from .cluster import Embedder, cluster_articles, singletons
@@ -115,24 +115,8 @@ def run_brief(settings: Settings, brief_key: str, client, now: datetime | None =
     quality = Quality(settings.sources)
     kept, dropped = apply_filters(collected, brief, settings.sources, quality, since, now)
     unique = dedup_urls(kept)
-
-    emb_cfg = settings.embedding
-    to_cluster = [a for a in unique if brief.cluster and brief.sections[a.section].cluster]
-    alone = [a for a in unique if not (brief.cluster and brief.sections[a.section].cluster)]
-    clusters, backend_used = singletons(alone), "none"
-    if to_cluster:
-        backend = emb_cfg.get("backend", "model2vec") if use_model else "tfidf"
-        embedder = Embedder(backend, emb_cfg.get("model", "minishlab/potion-base-8M"))
-        thr = float((emb_cfg.get("threshold") or {}).get(embedder.backend, 0.72 if embedder.backend == "model2vec" else 0.35))
-        clusters += cluster_articles(to_cluster, embedder, thr,
-                                     [k for k, s in brief.sections.items() if s.cluster],
-                                     float(emb_cfg.get("max_gap_hours", 36)),
-                                     float(emb_cfg.get("entity_threshold", 0.55)),
-                                     {k.lower(): v.lower() for k, v in (emb_cfg.get("entity_aliases") or {}).items()})
-        backend_used = f"{embedder.backend}@{thr}"
-
-    for c in clusters:
-        score(c, settings.sources, now, brief.watch_terms)
+    replay.save(unique, brief_key, now, state_dir)
+    clusters, backend_used = cluster_and_score(settings, brief_key, unique, now, use_model)
     selected = select(clusters, brief, slack=1.5 if do_enrich else 1.0)
 
     if do_enrich and brief.enrich:
@@ -154,3 +138,27 @@ def run_brief(settings: Settings, brief_key: str, client, now: datetime | None =
                        backend_used, int(settings.output.get("max_bytes", 60000)))
     output.write(doc, out_dir)
     return doc, output.report_md(doc, statuses)
+
+
+def cluster_and_score(settings: Settings, brief_key: str, unique: list[Article], now: datetime,
+                      use_model: bool = True) -> tuple[list, str]:
+    """Clusters (or keeps as singletons) the de-duplicated articles and scores every cluster."""
+    brief = settings.briefs[brief_key]
+    emb_cfg = settings.embedding
+    to_cluster = [a for a in unique if brief.cluster and brief.sections[a.section].cluster]
+    alone = [a for a in unique if not (brief.cluster and brief.sections[a.section].cluster)]
+    clusters, backend_used = singletons(alone), "none"
+    if to_cluster:
+        backend = emb_cfg.get("backend", "model2vec") if use_model else "tfidf"
+        embedder = Embedder(backend, emb_cfg.get("model", "minishlab/potion-base-8M"))
+        thr = float((emb_cfg.get("threshold") or {}).get(embedder.backend, 0.72 if embedder.backend == "model2vec" else 0.35))
+        clusters += cluster_articles(to_cluster, embedder, thr,
+                                     [k for k, s in brief.sections.items() if s.cluster],
+                                     float(emb_cfg.get("max_gap_hours", 36)),
+                                     float(emb_cfg.get("entity_threshold", 0.55)),
+                                     {k.lower(): v.lower() for k, v in (emb_cfg.get("entity_aliases") or {}).items()})
+        backend_used = f"{embedder.backend}@{thr}"
+
+    for c in clusters:
+        score(c, settings.sources, now, brief.watch_terms)
+    return clusters, backend_used
