@@ -33,7 +33,7 @@ GitHub Actions (06:37 Lahore)                         Claude scheduled task (08:
 | `briefcollector/` | The pipeline (`adapters/` = one module per source type) |
 | `candidates/<brief>/` | Output: `latest.json` plus one dated file per day (kept 60 days) |
 | `state/` | Run-to-run memory (Arch ids already seen, previous PKR rate) and `replay/<brief>.json.gz`, the last run's articles |
-| `claude/` | Prompts for the Claude scheduled tasks and for updating interests |
+| `claude/` | Prompts: `daily_briefs_prompt.md` is the one scheduled task (news + security daily, research on Sundays), built from the three `*_task_prompt.md` parts; `setup_prompt.md` updates interests |
 | `tests/` | Offline tests with fictional fixtures |
 
 ## Commands
@@ -60,7 +60,8 @@ python -m briefcollector replay news       # re-cluster and re-rank the last run
    (without it the Guardian inputs are skipped, not failed).
 4. Run the `collect` workflow once by hand (*Actions > collect > Run workflow*) and check the job
    summary: it lists stories per section and every input that failed.
-5. Point the Claude scheduled tasks at the prompts in `claude/`.
+5. Point one daily 08:00 Claude scheduled task at `claude/daily_briefs_prompt.md`. After editing a
+   `*_task_prompt.md` part, rebuild it: `python claude/build_daily_prompt.py`.
 
 ## Operating notes
 
