@@ -22,10 +22,14 @@ USER_AGENT = "briefs-collector/0.1 (personal news digest; +https://github.com/ra
 HOST_INTERVAL = {
     "api.gdeltproject.org": 6.0,
     "export.arxiv.org": 3.5,
-    "news.google.com": 1.5,
+    "news.google.com": 3.0,     # 1.5 s drew 503/429 on a GitHub runner
     "api.coingecko.com": 2.0,
 }
 DEFAULT_INTERVAL = 0.5
+# A host that keeps answering 429/5xx gets one long cool-down; if it still fails after that,
+# its remaining requests fail at once instead of each burning a minute of retries.
+COOLDOWN_AFTER = 3          # consecutive throttled responses
+COOLDOWN_SECONDS = 90.0
 
 
 class FetchError(RuntimeError):
@@ -39,6 +43,8 @@ class HttpClient:
         self.timeout = timeout
         self.retries = retries
         self._last: dict[str, float] = {}
+        self._fails: dict[str, int] = {}
+        self._cooled: set[str] = set()
 
     def _pace(self, host: str) -> None:
         wait = HOST_INTERVAL.get(host, DEFAULT_INTERVAL) - (time.monotonic() - self._last.get(host, 0.0))
@@ -49,6 +55,8 @@ class HttpClient:
     def get(self, url: str, params: dict | None = None, headers: dict | None = None) -> requests.Response:
         host = urlsplit(url).hostname or ""
         last_err: Exception | None = None
+        if host in self._cooled and self._fails.get(host, 0) >= COOLDOWN_AFTER:
+            raise FetchError(f"{host} still throttling after a {COOLDOWN_SECONDS:.0f} s cool-down; skipped")
         for attempt in range(self.retries):
             self._pace(host)
             try:
@@ -58,11 +66,20 @@ class HttpClient:
                 time.sleep(2 ** attempt * 2)
                 continue
             if r.status_code == 429 or r.status_code >= 500:
+                self._fails[host] = self._fails.get(host, 0) + 1
+                last_err = FetchError(f"HTTP {r.status_code} from {host}")
+                if self._fails[host] >= COOLDOWN_AFTER:
+                    if host in self._cooled:
+                        break
+                    self._cooled.add(host)
+                    time.sleep(COOLDOWN_SECONDS)
+                    self._fails[host] = 0
+                    continue
                 ra = r.headers.get("Retry-After")
                 delay = float(ra) if ra and ra.isdigit() else 2 ** attempt * 5
-                last_err = FetchError(f"HTTP {r.status_code} from {host}")
                 time.sleep(min(delay, 60))
                 continue
+            self._fails[host] = 0
             if r.status_code >= 400:
                 raise FetchError(f"HTTP {r.status_code} for {url}")
             return r

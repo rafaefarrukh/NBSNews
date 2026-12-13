@@ -33,6 +33,15 @@ def apply(arts: list[Article], brief: Brief, policy: SourcePolicy, quality: Qual
         if a.broad and sec.include_any and not any(p.search(text) for p in sec.include_any):
             dropped["off_section"] += 1
             continue
+        # GDELT matches full article text, so a title can be off-topic for the query's section.
+        # Keep it if it fits this section's keywords, else move it to the first section it fits.
+        if a.input_type == "gdelt" and sec.include_any and not any(p.search(text) for p in sec.include_any):
+            home = next((k for k, s2 in brief.sections.items()
+                         if s2.include_any and any(p.search(text) for p in s2.include_any)), None)
+            if home is None:
+                dropped["off_section"] += 1
+                continue
+            a.section, sec = home, brief.sections[home]
         if sec.require_any and not any(p.search(text) for p in sec.require_any):
             dropped["off_section"] += 1
             continue

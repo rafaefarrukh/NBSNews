@@ -150,7 +150,7 @@ def test_e2e_filters(news_doc):
     d = doc["stats"]["dropped"]
     assert d["excluded_topic"] == 2              # cricket, celebrity premiere
     assert d["low_quality"] == 1                 # rt.com
-    assert d["off_section"] == 1                 # textile exports from a broad feed
+    assert d["off_section"] == 2                 # textile exports (broad feed), GDELT transport policy (no keyword)
     assert d["outside_window"] == 1              # old rupee story
     all_titles = json.dumps(doc)
     assert "cricket" not in all_titles.lower()
