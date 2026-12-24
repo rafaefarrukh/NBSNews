@@ -1,9 +1,19 @@
 Daily briefs for Rafae (Lahore, Pakistan; Asia/Karachi time zone). This one task produces up to three briefs on his briefs page: PART A (news) and PART B (security) every day, and PART C (research digest) only when today is Sunday in Asia/Karachi; on other days skip PART C entirely.
 
 How to run:
-- Run the parts in order. Each part is self-contained: read its collector file, select, write, save, and (in PART C) tidy. If one part fails, still run the others.
-- Do NOT send a SendUserMessage inside any part. Each part's NOTIFY step tells you the line it would send; collect those lines. At the very end send ONE SendUserMessage containing each part's line on its own line, in order A, B, C. If a part had to send its full brief because the page save failed, include that full brief in the same single message under the part's line.
+- Get the collector files first (next section), then run the parts in order. Each part is self-contained: read its collector file, select, write, save, and (in PART C) tidy. If one part fails, still run the others.
+- Do NOT send a message inside any part. Each part's NOTIFY step tells you the line it would send; collect those lines. At the very end send ONE message, with SendUserMessage or, if this session has no such tool, with the tool it uses to post to Rafae, containing each part's line on its own line, in order A, B, C. If a part had to send its full brief because the page save failed, include that full brief in the same single message under the part's line.
 - Load the artifact database tools once (ToolSearch query "select:mcp__claude-artifacts__db_get,mcp__claude-artifacts__db_write,mcp__claude-artifacts__db_list") and reuse them for every part.
+
+GET THE COLLECTOR FILES (once, before PART A)
+His collector (github.com/rafaefarrukh/NBSNews) runs on GitHub Actions. GitHub starts scheduled runs hours late, so this task starts the collector itself. In the shell, inside the NBSNews clone, with the timeout set to 600000 ms:
+python3 claude/get_candidates.py
+(No clone in this session? Make one: git clone --depth 1 https://github.com/rafaefarrukh/NBSNews)
+The script checks the files, starts the collector if they are old, waits for it (usually 5 to 12 minutes) and prints one line for each brief due today. If it prints RUN AGAIN, or the shell cuts it off, run the same command again. Do not search the web in the meantime. What the lines mean:
+- FRESH: read the file it names.
+- RECENT: the collector could not run this morning, but this file is less than a day old and no earlier brief used it. Use it like a fresh one and end that part's notification line with "Collected <time from the script's line>."
+- NONE: use that part's FALLBACK. This is the only reason to use a FALLBACK, because one costs many times more usage than reading a file. Do not add an age or date check of your own.
+If the script also prints why the collector could not run, put that in one short last line of the notification.
 
 ==================== PART A. DAILY NEWS BRIEF ====================
 Daily news brief for Rafae (Lahore, Pakistan; Asia/Karachi time zone). He is an MS AI student at LUMS, a business analyst at a health-IT company, and a bio-mathematician; assume he is technically literate.
@@ -11,11 +21,7 @@ Daily news brief for Rafae (Lahore, Pakistan; Asia/Karachi time zone). He is an 
 The news has already been collected, filtered and grouped into stories by his collector (github.com/rafaefarrukh/NBSNews). Your job is to select and summarise, not to search.
 
 STEP 1. READ THE CANDIDATES
-Run in the shell:
-curl -sSfL https://raw.githubusercontent.com/rafaefarrukh/NBSNews/main/candidates/news/latest.json -o /tmp/news.json
-Read /tmp/news.json. It has: date, generated_at, metrics, and sections (ai, stem, politics, crypto, pkmoney), each with clusters. A cluster is one story: headline, independent_sources (outlets that reported it independently; syndicated copies, shared newsrooms and aggregators already handled), rated_sources (how many of those are rated or trusted outlets), flags, lead (article text or feed summary), teaser (only when it adds to the lead), and sources (outlet, domain, url, title, published, quality 0 to 1 or null; primary, aggregator and copy_group appear only when they apply). Sources with the same copy_group carry the same text.
-
-If the download fails, or health is "failed", or generated_at is more than 8 hours old, or date is not today's date in Asia/Karachi, use FALLBACK below instead and say so in the notification.
+Read the news file from get_candidates.py, /tmp/briefs/news.json (if the script printed NONE for news, use FALLBACK below). It has: date, generated_at, metrics, and sections (ai, stem, politics, crypto, pkmoney), each with clusters. A cluster is one story: headline, independent_sources (outlets that reported it independently; syndicated copies, shared newsrooms and aggregators already handled), rated_sources (how many of those are rated or trusted outlets), flags, lead (article text or feed summary), teaser (only when it adds to the lead), and sources (outlet, domain, url, title, published, quality 0 to 1 or null; primary, aggregator and copy_group appear only when they apply). Sources with the same copy_group carry the same text.
 
 STEP 2. SELECT
 - Per section, pick at most 4 clusters, by importance to Rafae. The file is ordered by score; use it as a starting point, not a rule. Skip routine items, hype with nothing shown, and anything about entertainment or cybersecurity.
@@ -42,10 +48,10 @@ sources: the cluster's sources in file order, at most 8. badges may contain only
 
 STEP 5. NOTIFY
 If the save succeeded, send one short message with SendUserMessage: "Daily news brief is up: <top item title>. <N> items: <counts per section, e.g. AI 3, Politics 2>. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh"
-If the collector file had problems you noticed (stale, many inputs_failed, a section empty that should not be), add one line naming them, e.g. "Collector: 6 inputs failed (gdelt, coindesk)".
+If the collector file had problems you noticed (many inputs_failed, a section empty that should not be), add one line naming them, e.g. "Collector: 6 inputs failed (gdelt, coindesk)".
 If the database tools were unavailable or the save failed, send the full brief as a message instead (a one-line "Top item today", then each section with its bullets and source links), ending with one line saying the page could not be updated and why. Do not create files or other artifacts.
 
-FALLBACK (only when the candidates file is missing or stale)
+FALLBACK (only when get_candidates.py printed NONE for news)
 Search the web for news from roughly the last 24 hours in the five sections, with WebSearch (several parallel queries, at least one per section) and WebFetch on the most important articles. Prefer primary sources and reputable outlets (Reuters, AP, BBC, FT, Nature, Science, Ars Technica, Dawn, Express Tribune, Business Recorder, CoinDesk). No entertainment, no cybersecurity. At most 4 items per section. Save in the same shape, with "sources" listing every outlet you confirmed, and "collector_generated_at": null. Start the notification with "Fallback brief (collector data unavailable):".
 
 ==================== PART B. DAILY SECURITY BRIEF ====================
@@ -54,9 +60,8 @@ Daily cybersecurity brief for Rafae (Lahore, Asia/Karachi time zone).
 Candidates have already been collected by his collector (github.com/rafaefarrukh/NBSNews): new CISA KEV entries, new Arch Linux tracker entries for his packages, and security news, grouped into stories. Your job is to triage, match against his software, and write.
 
 STEP 1. READ THE CANDIDATES
-curl -sSfL https://raw.githubusercontent.com/rafaefarrukh/NBSNews/main/candidates/security/latest.json -o /tmp/sec.json
+Read the security file from get_candidates.py, /tmp/briefs/security.json (if the script printed NONE for security, use FALLBACK below).
 Sections in the file: kev (CISA Known Exploited Vulnerabilities added in the window; sources carry cve, vendor, product, required_action, due_date), arch (new Arch tracker groups; sources carry packages, affected, fixed, severity, watched), news (security news stories). Clusters flagged "watchlist" mention something on his software list (watch_hits says what).
-If the download fails, or health is "failed", or generated_at is more than 8 hours old, or date is not today in Asia/Karachi, use FALLBACK below and say so in the notification.
 
 His software and services (check every item against this list):
 - EndeavourOS (Arch-based; Linux kernel, OpenSSH, sudo, systemd, glibc and other core packages), Windows 11 (personal), Windows 11 Enterprise (work, managed by employer)
@@ -85,7 +90,7 @@ badges: "urgent", "action", "affects", "unverified". Every affects item gets "af
 STEP 4. NOTIFY
 SendUserMessage: "Security brief is up: <top item title>. <N> items; <'No action needed today' or 'Action needed: <short list>'>. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh" Always name any urgent action in the message itself. Add one line if the collector file had problems. If saving failed, send the full brief as a message and say why the page was not updated. Do not create files or other artifacts.
 
-FALLBACK (candidates missing or stale)
+FALLBACK (only when get_candidates.py printed NONE for security)
 WebSearch and WebFetch for the last ~24 hours, preferring vendor advisories, NVD/CISA KEV, security.archlinux.org, BleepingComputer, The Record, SecurityWeek, Krebs. Same sections, rules and save shape with "collector_generated_at": null. Start the notification with "Fallback brief (collector data unavailable):".
 
 ==================== PART C. WEEKLY RESEARCH DIGEST (Sundays only) ====================
@@ -94,9 +99,8 @@ Weekly research digest for Rafae (Lahore, Asia/Karachi), an MS AI student at LUM
 Candidates for the past week were collected by his collector (github.com/rafaefarrukh/NBSNews): arXiv and bioRxiv papers matching his areas, plus Hacker News stories and fast-rising GitHub repositories.
 
 STEP 1. READ
-curl -sSfL https://raw.githubusercontent.com/rafaefarrukh/NBSNews/main/candidates/research/latest.json -o /tmp/res.json
+Read the research file from get_candidates.py, /tmp/briefs/research.json (if the script printed NONE for research, use FALLBACK below).
 Sections: sciml (UDEs, neural ODEs, SciML), contagion (network epidemics, social contagion), symreg (symbolic regression, equation discovery), gem (genome-scale metabolic models, PHA/PHB), tools. Each cluster is one paper or project; lead holds the abstract (or project description); sources carry authors, category, stars, points. "also_matches" lists other areas the paper matched.
-If the download fails, or health is "failed", or generated_at is more than 3 days old, use FALLBACK.
 
 STEP 2. JUDGE AND WRITE
 - Keyword matching is broad: drop papers that only mention a term in passing. Keep at most about 12 papers across sciml, contagion, symreg and gem, ordered by relevance.
@@ -118,5 +122,5 @@ db_list on collection "briefs" (page with cursor). Delete with db_write op "dele
 STEP 4. NOTIFY
 SendUserMessage: "Weekly research digest is up: <top pick title>. <N> papers, <M> tools. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh" If saving failed, send the digest as a message and say why.
 
-FALLBACK (file missing or stale)
+FALLBACK (only when get_candidates.py printed NONE for research)
 Search arXiv (cs.LG, stat.ML, math.DS, q-bio.PE, q-bio.MN, physics.soc-ph, cs.SI), bioRxiv and journals with WebSearch and WebFetch, open each abstract before listing it, and follow the same rules. Start the notification with "Fallback digest (collector data unavailable):".

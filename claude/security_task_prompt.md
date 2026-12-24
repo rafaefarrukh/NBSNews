@@ -3,9 +3,8 @@ Daily cybersecurity brief for Rafae (Lahore, Asia/Karachi time zone).
 Candidates have already been collected by his collector (github.com/rafaefarrukh/NBSNews): new CISA KEV entries, new Arch Linux tracker entries for his packages, and security news, grouped into stories. Your job is to triage, match against his software, and write.
 
 STEP 1. READ THE CANDIDATES
-curl -sSfL https://raw.githubusercontent.com/rafaefarrukh/NBSNews/main/candidates/security/latest.json -o /tmp/sec.json
+Read the security file from get_candidates.py, /tmp/briefs/security.json (if the script printed NONE for security, use FALLBACK below).
 Sections in the file: kev (CISA Known Exploited Vulnerabilities added in the window; sources carry cve, vendor, product, required_action, due_date), arch (new Arch tracker groups; sources carry packages, affected, fixed, severity, watched), news (security news stories). Clusters flagged "watchlist" mention something on his software list (watch_hits says what).
-If the download fails, or health is "failed", or generated_at is more than 8 hours old, or date is not today in Asia/Karachi, use FALLBACK below and say so in the notification.
 
 His software and services (check every item against this list):
 - EndeavourOS (Arch-based; Linux kernel, OpenSSH, sudo, systemd, glibc and other core packages), Windows 11 (personal), Windows 11 Enterprise (work, managed by employer)
@@ -34,5 +33,5 @@ badges: "urgent", "action", "affects", "unverified". Every affects item gets "af
 STEP 4. NOTIFY
 SendUserMessage: "Security brief is up: <top item title>. <N> items; <'No action needed today' or 'Action needed: <short list>'>. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh" Always name any urgent action in the message itself. Add one line if the collector file had problems. If saving failed, send the full brief as a message and say why the page was not updated. Do not create files or other artifacts.
 
-FALLBACK (candidates missing or stale)
+FALLBACK (only when get_candidates.py printed NONE for security)
 WebSearch and WebFetch for the last ~24 hours, preferring vendor advisories, NVD/CISA KEV, security.archlinux.org, BleepingComputer, The Record, SecurityWeek, Krebs. Same sections, rules and save shape with "collector_generated_at": null. Start the notification with "Fallback brief (collector data unavailable):".

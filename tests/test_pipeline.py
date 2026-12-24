@@ -2,12 +2,12 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
 
-from briefcollector import config
+from briefcollector import config, metrics
 from briefcollector.adapters import gdelt, google_news
 from briefcollector.cluster import entities, entity_similarity
 from briefcollector.dedup import dedup_urls, syndication_groups
@@ -182,6 +182,65 @@ def test_arch_tracker_seeds_then_reports_new(settings, tmp_path):
     assert "watchlist" in arch[0]["flags"]                    # OpenSSH is on the watch list
     kev = doc["sections"]["kev"]["clusters"]
     assert [c["sources"][0]["cve"] for c in kev] == ["CVE-2026-99001"]   # old KEV entry filtered
+
+
+def test_arch_ids_stay_listed_for_a_second_run_that_day_only(settings, tmp_path):
+    (tmp_path / "arch_seen.json").write_text('["AVG-9002", "AVG-9001"]')
+    listed = []
+    for hours in (0, 6, 24):       # backup run in the evening, morning run, next morning
+        doc, _ = run_brief(settings, "security", FixtureClient(FIX), NOW + timedelta(hours=hours), tmp_path,
+                           tmp_path / "out", do_enrich=False, use_model=False)
+        listed.append(len(doc["sections"]["arch"]["clusters"]))
+    assert listed == [1, 1, 0]
+
+
+@pytest.mark.parametrize("run_time, listed", [
+    ("2026-12-16T22:00Z", True), ("2026-12-17T03:08Z", True),
+    ("2026-12-17T07:43Z", True),       # the real late run that listed none of the 22 entries of the 16th
+    ("2026-12-17T20:51Z", True), ("2026-12-18T03:08Z", False)])
+def test_kev_entry_is_listed_whatever_time_the_collector_runs(settings, tmp_path, run_time, listed):
+    class Client(FixtureClient):
+        def get_json(self, url, params=None, headers=None):
+            data = super().get_json(url, params, headers)
+            if "known_exploited" in url:
+                data["vulnerabilities"][0]["dateAdded"] = "2026-12-16"
+            return data
+    doc, _ = run_brief(settings, "security", Client(FIX), parse_date(run_time), tmp_path, tmp_path / "out",
+                       do_enrich=False, use_model=False)
+    assert bool(doc["sections"]["kev"]["clusters"]) == listed
+
+
+def test_pkr_change_is_against_the_previous_daily_rate(tmp_path):
+    (tmp_path / "metrics_prev.json").write_text('{"usdpkr": 280.0}')     # state written before this change
+    day = {"rates": {"PKR": 281.5}, "time_last_update_utc": "Sat, 13 Dec 2026 00:02:31 +0000"}
+
+    class Client:
+        def get_json(self, url, params=None):
+            return day
+    changes = [metrics.collect(Client(), ["usdpkr"], tmp_path)[0][0]["change"] for _ in range(2)]
+    day = {"rates": {"PKR": 281.0}, "time_last_update_utc": "Sun, 14 Dec 2026 00:02:31 +0000"}
+    changes.append(metrics.collect(Client(), ["usdpkr"], tmp_path)[0][0]["change"])
+    assert [c.split("; ")[1].split()[0] for c in changes] == ["+1.50", "+1.50", "-0.50"]
+
+
+def test_run_survives_a_broken_brief_and_skips_recent_ones(tmp_path, monkeypatch):
+    from briefcollector import cli, runner
+    real = runner.run_brief
+
+    def broken_news(settings, brief, *args, **kw):
+        if brief == "news":
+            raise RuntimeError("clustering blew up")
+        return real(settings, brief, *args, **kw)
+    monkeypatch.setattr(runner, "run_brief", broken_news)
+
+    def run(now, *briefs):
+        return cli.main(["run", *briefs, "--fixtures", str(FIX), "--now", now, "--no-model", "--max-age", "12",
+                         "--out", str(tmp_path / "out"), "--state", str(tmp_path)])
+    latest = tmp_path / "out/security/latest.json"
+    assert run("2026-12-13T01:30Z", "news", "security") == 1 and latest.exists()   # reported, but security is there
+    first = latest.read_text()
+    assert run("2026-12-13T09:00Z", "security") == 0 and latest.read_text() == first
+    assert run("2026-12-13T21:00Z", "security") == 0 and latest.read_text() != first
 
 
 def test_research_cross_section_matches(settings, tmp_path):

@@ -4,12 +4,17 @@ Collects, filters, scores and clusters news so that Claude only has to select an
 Feeds Rafae's daily news, daily security and weekly research briefs.
 
 ```
-GitHub Actions (06:37 Lahore)                         Claude scheduled task (08:00 Lahore)
+Claude scheduled task (08:00 Lahore)
+ claude/get_candidates.py ─► latest.json recent? ─► select & write ─► briefs page
+          │                         ▲
+          │ no: start and wait      │
+          ▼                         │
+GitHub Actions `collect` (also on a schedule, as a backup)
  profile.yaml ─► collect ─► filter ─► dedup ─► cluster ─► score ─► enrich ─► candidates/<brief>/latest.json
-                RSS, Google News,  window,   same URL   model2vec  independent  decode GN     │
-                GDELT, Guardian,   blocklist, or title   + entity   sources,     links, lead   ▼
-                KEV, Arch, arXiv,  exclusions, quality   overlap    quality,     text          curl raw file ─► select & write ─► briefs page
-                bioRxiv, HN, GitHub                                 recency                                     (fallback: web search)
+                RSS, Google News,  window,   same URL   model2vec  independent  decode GN
+                GDELT, Guardian,   blocklist, or title   + entity   sources,     links, lead
+                KEV, Arch, arXiv,  exclusions, quality   overlap    quality,     text
+                bioRxiv, HN, GitHub                                 recency
 ```
 
 ## Why this design
@@ -20,7 +25,7 @@ GitHub Actions (06:37 Lahore)                         Claude scheduled task (08:
   *independent* outlets covered them: wire copies (Reuters, AP, AFP text republished elsewhere),
   near-identical text, and shared newsrooms (`same_owner`) count once.
 * **Every story keeps all its sources**, with quality scores, so the page can list them.
-* The Claude task falls back to web search if the file is missing or stale.
+* **Web search is the last resort**, used only when the steps under *When the collector is late* all fail.
 
 ## Layout
 
@@ -33,7 +38,7 @@ GitHub Actions (06:37 Lahore)                         Claude scheduled task (08:
 | `briefcollector/` | The pipeline (`adapters/` = one module per source type) |
 | `candidates/<brief>/` | Output: `latest.json` plus one dated file per day (kept 60 days) |
 | `state/` | Run-to-run memory (Arch ids already seen, previous PKR rate) and `replay/<brief>.json.gz`, the last run's articles |
-| `claude/` | Prompts: `daily_briefs_prompt.md` is the one scheduled task (news + security daily, research on Sundays), built from the three `*_task_prompt.md` parts; `setup_prompt.md` updates interests |
+| `claude/` | `get_candidates.py` gets the files for the Claude task and starts the collector when they are old. Prompts: `daily_briefs_prompt.md` is the one scheduled task (news + security daily, research on Sundays), built from the three `*_task_prompt.md` parts; `setup_prompt.md` updates interests |
 | `tests/` | Offline tests with fictional fixtures |
 
 ## Commands
@@ -47,6 +52,7 @@ python -m briefcollector check-feeds       # fetch every feed once, report dead 
 python -m briefcollector run news          # real run, writes candidates/news/latest.json
 python -m briefcollector run news --no-enrich --no-model   # faster, TF-IDF clustering
 python -m briefcollector replay news       # re-cluster and re-rank the last run's saved articles offline
+python3 claude/get_candidates.py           # what the Claude task runs: today's files, collected now if they are old
 ```
 
 ## Setup (once)
@@ -60,14 +66,25 @@ python -m briefcollector replay news       # re-cluster and re-rank the last run
    (without it the Guardian inputs are skipped, not failed).
 4. Run the `collect` workflow once by hand (*Actions > collect > Run workflow*) and check the job
    summary: it lists stories per section and every input that failed.
-5. Point one daily 08:00 Claude scheduled task at `claude/daily_briefs_prompt.md`. After editing a
-   `*_task_prompt.md` part, rebuild it: `python claude/build_daily_prompt.py`.
+5. Point one daily 08:00 Claude scheduled task at `claude/daily_briefs_prompt.md`. The task needs this
+   repository attached, because that is what lets its session start the workflow. After editing a
+   `*_task_prompt.md` part, rebuild the prompt: `python claude/build_daily_prompt.py`.
 
 ## Operating notes
 
-* **Schedules can slip.** GitHub may delay or drop scheduled runs when busy; the job runs 80
-  minutes before the Claude tasks, which check `generated_at` and fall back to web search.
-  Public repos disable schedules after 60 days without activity; the daily data commit counts as activity.
+* **When the collector is late.** GitHub started all 12 scheduled runs of 14 to 24 Dec 2026 between 5
+  and 19 hours late ([a known problem](https://github.com/orgs/community/discussions/215049)), so 6 of
+  7 morning briefs found an old file and searched the web. Runs started through `workflow_dispatch`
+  begin within seconds, so the 08:00 task now uses, in this order:
+  1. a file less than 4 hours old (research: 3 days);
+  2. a new one: it starts `collect`, waits 5 to 12 minutes, and retries once if the run fails;
+  3. the last file, if it is under 23 hours old and so was not in yesterday's brief (research: 5 days);
+  4. web search.
+
+  The schedules exist for step 3. They skip a brief that was collected in the last 10 hours. If the
+  morning notification says the collector could not be started, check that the Claude GitHub App still
+  has access to this repository.
+* Public repos disable schedules after 60 days without activity; the daily data commit counts as activity.
 * **Tuning clustering.** Each run saves its de-duplicated articles to `state/replay/<brief>.json.gz`
   (git history keeps earlier days), so `python -m briefcollector replay news` shows the effect of a
   change on real data without fetching anything. If stories that belong together are split, lower

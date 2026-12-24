@@ -1,16 +1,21 @@
 name: collect
 
-# Times are UTC. 01:37 UTC = 06:37 Lahore, about 80 minutes before the 08:00 Claude tasks,
-# which leaves room for GitHub's schedule delays. Odd minutes avoid the top-of-hour queue.
+# The 08:00 Lahore Claude task starts this workflow itself (claude/get_candidates.py), because GitHub
+# starts scheduled runs hours late (5 to 19 h in Dec 2026, a known problem without a fix date:
+# github.com/orgs/community/discussions/215049) but starts a dispatched run within seconds.
+# The schedules are only the backup for a morning when that fails. The task accepts a file up to 23
+# hours old, so the 09:37 slot still counts when it starts 22 hours late, and the 20:23 slot gives a
+# newer file when it starts less than 11 hours late. Times are UTC.
 on:
-  schedule:
-    - cron: "37 1 * * *"     # daily: news + security
-    - cron: "11 1 * * 0"     # Sundays: research (runs before the daily job)
   workflow_dispatch:
     inputs:
       briefs:
         description: "Briefs to run (space separated)"
         default: "news security"
+  schedule:
+    - cron: "37 4 * * *"     # 09:37 Lahore: news + security
+    - cron: "23 15 * * *"    # 20:23 Lahore: news + security
+    - cron: "41 0 * * 6"     # Saturday 05:41 Lahore: research, for Sunday's digest
 
 permissions:
   contents: write
@@ -22,9 +27,13 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20      # claude/get_candidates.py stops waiting for a run at the same age
     steps:
+      # Tests are not run here: test.yml runs them on every change, and a failing test should not
+      # cost a day's news.
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.ref_name }}    # the newest commit, also when this run had to wait for another
 
       - uses: actions/setup-python@v6
         with:
@@ -39,25 +48,28 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Tests
-        run: python -m pytest -q -p no:warnings
-
       - name: Pick briefs
         id: pick
+        env:
+          REQUESTED: ${{ inputs.briefs }}
+          SCHEDULE: ${{ github.event.schedule }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            echo "briefs=${{ inputs.briefs }}" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event.schedule }}" = "11 1 * * 0" ]; then
-            echo "briefs=research" >> "$GITHUB_OUTPUT"
-          else
-            echo "briefs=news security" >> "$GITHUB_OUTPUT"
-          fi
+          # a scheduled run skips what another run collected in the last 10 hours (--max-age)
+          case "$SCHEDULE" in
+            "") briefs="$REQUESTED" max_age=0 ;;
+            "41 0 * * 6") briefs="research" max_age=10 ;;
+            *) briefs="news security" max_age=10 ;;
+          esac
+          echo "briefs=$briefs" >> "$GITHUB_OUTPUT"
+          echo "max_age=$max_age" >> "$GITHUB_OUTPUT"
 
       - name: Collect
         env:
+          BRIEFS: ${{ steps.pick.outputs.briefs }}
+          MAX_AGE: ${{ steps.pick.outputs.max_age }}
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python -m briefcollector run ${{ steps.pick.outputs.briefs }}
+        run: python -m briefcollector run $BRIEFS --max-age "$MAX_AGE"
 
       - name: Prune old candidate files
         if: ${{ !cancelled() }}
@@ -67,14 +79,19 @@ jobs:
         # runs even if one brief failed, so a security outage does not discard a good news run;
         # the job still shows as failed, which triggers GitHub's failure email
         if: ${{ !cancelled() }}
+        env:
+          BRIEFS: ${{ steps.pick.outputs.briefs }}
         run: |
           git config user.name "briefs-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add candidates state
           if git diff --cached --quiet; then
             echo "nothing to commit"
-          else
-            git commit -m "candidates: ${{ steps.pick.outputs.briefs }} $(date -u +%Y-%m-%dT%H:%MZ)"
-            git pull --rebase --autostash
-            git push
+            exit 0
           fi
+          git commit -m "candidates: $BRIEFS $(date -u +%Y-%m-%dT%H:%MZ)"
+          for wait in 2 5 10 20 0; do    # a push fails if main moved in between, or on a GitHub hiccup
+            git pull --rebase -X theirs --autostash && git push && exit 0
+            sleep $wait
+          done
+          exit 1
