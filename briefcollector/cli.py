@@ -27,6 +27,8 @@ def main(argv=None) -> int:
     r.add_argument("briefs", nargs="+")
     r.add_argument("--fixtures", help="serve HTTP from this fixture dir (offline test)")
     r.add_argument("--now", help="ISO time to treat as now (tests)")
+    r.add_argument("--max-age", type=float, default=0,
+                   help="skip a brief collected less than this many hours ago (late scheduled runs)")
     r.add_argument("--no-enrich", action="store_true")
     r.add_argument("--no-model", action="store_true", help="use TF-IDF instead of model2vec")
     r.add_argument("--out", default="candidates")
@@ -51,17 +53,25 @@ def main(argv=None) -> int:
         client = FixtureClient(a.fixtures) if a.fixtures else HttpClient()
         now = parse_date(a.now) if a.now else datetime.now(timezone.utc)
         from .runner import run_brief
-        failed_all = False
+        if unknown := [b for b in a.briefs if b not in settings.briefs]:
+            print(f"unknown briefs {unknown}; profile has {list(settings.briefs)}", file=sys.stderr)
+            return 2
+        failed = False
         for b in a.briefs:
-            if b not in settings.briefs:
-                print(f"unknown brief {b!r}; profile has {list(settings.briefs)}", file=sys.stderr)
-                return 2
-            doc, md = run_brief(settings, b, client, now, Path(a.state), Path(a.out),
-                                do_enrich=not (a.no_enrich or a.fixtures), use_model=not a.no_model)
+            age = output.age_hours(Path(a.out), b, now)
+            if age is not None and age < a.max_age:
+                md = f"## {b} brief: skipped, collected {age:.1f} hours ago\n"
+            else:
+                try:
+                    doc, md = run_brief(settings, b, client, now, Path(a.state), Path(a.out),
+                                        do_enrich=not (a.no_enrich or a.fixtures), use_model=not a.no_model)
+                    failed |= doc["stats"]["inputs_ok"] == 0
+                except Exception as ex:  # one broken brief must not cost the others
+                    logging.getLogger(__name__).exception("%s brief failed", b)
+                    md, failed = f"## {b} brief: failed, {type(ex).__name__}: {ex}\n", True
             print(md)
             output.to_step_summary(md)
-            failed_all |= doc["stats"]["inputs_ok"] == 0
-        return 1 if failed_all else 0
+        return 1 if failed else 0
 
     if a.cmd == "explain":
         from .runner import expand

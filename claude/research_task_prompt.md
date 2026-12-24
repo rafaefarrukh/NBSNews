@@ -3,9 +3,8 @@ Weekly research digest for Rafae (Lahore, Asia/Karachi), an MS AI student at LUM
 Candidates for the past week were collected by his collector (github.com/rafaefarrukh/NBSNews): arXiv and bioRxiv papers matching his areas, plus Hacker News stories and fast-rising GitHub repositories.
 
 STEP 1. READ
-curl -sSfL https://raw.githubusercontent.com/rafaefarrukh/NBSNews/main/candidates/research/latest.json -o /tmp/res.json
+Read the research file from get_candidates.py, /tmp/briefs/research.json (if the script printed NONE for research, use FALLBACK below).
 Sections: sciml (UDEs, neural ODEs, SciML), contagion (network epidemics, social contagion), symreg (symbolic regression, equation discovery), gem (genome-scale metabolic models, PHA/PHB), tools. Each cluster is one paper or project; lead holds the abstract (or project description); sources carry authors, category, stars, points. "also_matches" lists other areas the paper matched.
-If the download fails, or health is "failed", or generated_at is more than 3 days old, use FALLBACK.
 
 STEP 2. JUDGE AND WRITE
 - Keyword matching is broad: drop papers that only mention a term in passing. Keep at most about 12 papers across sciml, contagion, symreg and gem, ordered by relevance.
@@ -27,5 +26,5 @@ db_list on collection "briefs" (page with cursor). Delete with db_write op "dele
 STEP 4. NOTIFY
 SendUserMessage: "Weekly research digest is up: <top pick title>. <N> papers, <M> tools. https://claude.ai/artifact/HjcBRuKoQY3VRpqidyMtNh" If saving failed, send the digest as a message and say why.
 
-FALLBACK (file missing or stale)
+FALLBACK (only when get_candidates.py printed NONE for research)
 Search arXiv (cs.LG, stat.ML, math.DS, q-bio.PE, q-bio.MN, physics.soc-ph, cs.SI), bioRxiv and journals with WebSearch and WebFetch, open each abstract before listing it, and follow the same rules. Start the notification with "Fallback digest (collector data unavailable):".

@@ -8,6 +8,7 @@ from datetime import datetime
 from pathlib import Path
 
 from .models import Cluster, InputStatus
+from .normalize import parse_date
 
 
 def _iso(d: datetime | None) -> str | None:
@@ -101,11 +102,20 @@ def write(doc: dict, out_dir: Path) -> Path:
     d.mkdir(parents=True, exist_ok=True)
     text = _dumps(doc)
     (d / f"{doc['date']}.json").write_text(text)
-    # A run where every input failed must not replace yesterday's good file: the Claude task
-    # then sees a stale generated_at and falls back to web search instead of publishing nothing.
+    # A run where every input failed must not replace the last good file, which the Claude task
+    # can still use while it is less than a day old.
     if doc.get("health") != "failed":
         (d / "latest.json").write_text(text)
     return d / "latest.json"
+
+
+def age_hours(out_dir: Path, brief: str, now: datetime) -> float | None:
+    """Hours since the brief's latest.json was collected, None if there is no readable file."""
+    try:
+        doc = json.loads((out_dir / brief / "latest.json").read_text())
+        return (now - parse_date(doc["generated_at"])).total_seconds() / 3600
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
 
 
 def report_md(doc: dict, statuses: list[InputStatus]) -> str:

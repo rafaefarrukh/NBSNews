@@ -1,15 +1,20 @@
 """Arch Linux security tracker (security.archlinux.org/issues/all.json).
 
-The JSON has no dates, so "new" means "AVG id not seen on a previous run". State lives in
-state/arch_seen.json, committed by the workflow. The first run only seeds the state.
+The JSON has no dates, so "new" means "AVG id first seen less than NEW_HOURS ago". It is not just "not
+seen by an earlier run", because then a second run on the same day would drop the ids that the first
+one found. State lives in state/arch_seen.json (all ids) and state/arch_new.json (when recent ids were
+first seen), committed by the workflow. The first run only seeds the state.
 """
 from __future__ import annotations
 
 import json
+from datetime import timedelta
 
 from ..models import Article
+from ..normalize import parse_date
 
 URL = "https://security.archlinux.org/issues/all.json"
+NEW_HOURS = 20      # under 24, so the next morning's run does not list an id again
 SEVERITY_ORDER = {"Critical": 4, "High": 3, "Medium": 2, "Low": 1, "Unknown": 0}
 
 
@@ -37,8 +42,13 @@ def fetch(client, params: dict, ctx) -> list[Article]:
         state_file.write_text(json.dumps(sorted(names)))
         return []
     seen = set(json.loads(state_file.read_text()))
-    picked = select(data, seen, set(params.get("watch") or []), params.get("min_severity", "High"))
+    new_file = ctx.state_dir / "arch_new.json"
+    first_seen = json.loads(new_file.read_text()) if new_file.exists() else {}
+    first_seen = {n: t for n, t in first_seen.items() if ctx.now - parse_date(t) < timedelta(hours=NEW_HOURS)}
+    first_seen |= {n: ctx.now.isoformat() for n in sorted(names - seen)}
+    picked = select(data, seen - set(first_seen), set(params.get("watch") or []), params.get("min_severity", "High"))
     state_file.write_text(json.dumps(sorted(seen | names)))
+    new_file.write_text(json.dumps(first_seen))
     out = []
     for g in picked:
         pk = ", ".join(g.get("packages") or [])
